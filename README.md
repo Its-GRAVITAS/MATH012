@@ -17,7 +17,7 @@ Study site for Math 012, lectures 5.1 – 13.3: lessons with Arabic explanations
 
 ## Sections
 
-- **Lessons**: each lesson follows the same order as its lecture file, with four worked examples.
+- **Lessons**: each lesson opens with a short overview, then follows the same order as its lecture file, with four worked examples.
 - **Formulas**: every formula and fact as cards you can hide to test yourself.
 - **Practice**: the questions from the lectures. Questions whose answer isn't written in the notes are marked so.
 
