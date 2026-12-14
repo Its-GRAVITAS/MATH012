@@ -4,16 +4,32 @@ Studying for KFUPM's MATH012 shouldn't mean digging through lecture slides tryin
 
 **Live site:** https://its-gravitas.github.io/MATH012/
 
+## What's covered
+24 lessons from the MATH012 lecture notes, Chapters 5 to 13:
+
+| Chapter | Lessons |
+|---|---|
+| 5 | 5.1 Angle Measure · 5.2 Trigonometry of Right Triangles · 5.3 Trigonometric Functions of Angles |
+| 6 | 6.2 Trigonometric Functions of Real Numbers · 6.3 Trigonometric Graphs · 6.4 More Trigonometric Graphs · 6.5 Inverse Trigonometric Functions and Their Graphs |
+| 7 | 7.1 Trigonometric Identities · 7.2 Addition and Subtraction Formulas · 7.3 Double-Angle, Half-Angle · 7.4–7.5 Trigonometric Equations |
+| 9 | 9.1–9.2 Vectors in Two Dimensions |
+| 10 | 10.1 Systems of Linear Equations in Two Variables · 10.4 Systems of Nonlinear Equations |
+| 11 | 11.1 Matrices and Systems of Linear Equations · 11.2 The Algebra of Matrices · 11.3 Inverses of Matrices and Matrix Equations · 11.4 Determinants |
+| 12 | 12.1 Parabolas · 12.2 Ellipses · 12.3 Hyperbolas |
+| 13 | 13.1 Sequences and Summation Notation · 13.2 Arithmetic Sequences · 13.3 Geometric Sequences |
+
+Every lesson includes an overview, the key formulas, diagrams where they help, four worked examples and the common mistakes. All content comes only from the lecture notes.
+
 ## Features
-- **24 lessons:** every lecture from Chapter 5 to Chapter 13 (trigonometry, vectors, systems of equations, matrices, conic sections and sequences).
-- **Step-by-step explanations:** each lesson starts with a short overview and follows the same order as the lecture.
+- **Lessons:** each lecture explained step by step in Arabic, in the same order as the lecture, starting with a short overview.
 - **Key formulas:** the important rules of each lesson, clearly written and easy to find.
 - **Diagrams and graphs:** visual explanations wherever they make the idea clearer.
 - **Worked examples:** four solved examples per lesson, with every step explained.
 - **Common mistakes:** what students usually get wrong and how to avoid it.
 - **Arabic / English:** switch the language of the explanations with one tap.
-- **Search and chapter filter:** jump straight to the topic you need.
-- **Bookmarks:** mark lessons and review only those later.
+- **Filters:** choose a chapter to study exactly what you need.
+- **Search:** find any lesson or topic in seconds.
+- **Bookmarks:** mark difficult lessons and review only those later.
 - **No sign-up:** your bookmarks are saved in your browser, and the site works well on phones.
 
 ## Project structure
@@ -21,12 +37,12 @@ Studying for KFUPM's MATH012 shouldn't mean digging through lecture slides tryin
 index.html                       page structure
 Assets/
   CSS/Main.css                   styles
+  Images/Favicon.svg             site icon
   JS/LessonsData.js              lessons (explanations, formulas, examples, diagrams)
   JS/EnglishTranslations.js      English version of the explanations
-  JS/App.js                      lessons view, search, filters, bookmarks, language switch
+  JS/App.js                      filters, search, lessons, bookmarks, language switch
   JS/VisitorCounter.js           visitor counter (visits to this site only)
-  Images/Favicon.svg             site icon
-  Vendor/KaTeX/                  KaTeX 0.16.9, served from the site itself, for the math
+  Vendor/KaTeX/                  KaTeX 0.16.9 for the math, served from the site itself
 Source/                          Python scripts that generate the two data files
   build_site.py                  run it to rebuild LessonsData.js and EnglishTranslations.js
   lessons/                       lesson content, one file per chapter
