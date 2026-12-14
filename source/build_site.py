@@ -2,10 +2,13 @@ import json, math, re, html
 import os
 SRC=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(SRC)
 def _load(p): exec(open(os.path.join(SRC,p),encoding='utf-8').read(),globals())
-for f in ['content/ch05','content/ch06','content/ch07','content/ch09','content/ch10','content/ch11_part1','content/ch11_part2','content/ch12','content/ch13',
-          'diagrams/figures_ch05_to_11','diagrams/figures_ch11_to_13','lesson_order','overviews']: _load(f+'.py')
+for f in ['lessons/chapter_05_trigonometric_functions_of_angles','lessons/chapter_06_trigonometric_functions_of_real_numbers',
+          'lessons/chapter_07_analytic_trigonometry','lessons/chapter_09_vectors','lessons/chapter_10_systems_of_equations',
+          'lessons/chapter_11_matrices','lessons/chapter_11_inverses_and_determinants','lessons/chapter_12_conic_sections',
+          'lessons/chapter_13_sequences','diagrams/diagrams_chapters_05_to_11','diagrams/diagrams_chapters_11_to_13',
+          'lesson_order','lesson_overviews']: _load(f+'.py')
 ALL=L5+L6+L7+L9+L10+L11+L12+L13
-_load('review_fixes.py')
+_load('clarity_review_fixes.py')
 COL=['#ff6a3d','#6fb3ff','#7ee0a8']
 NS={k:getattr(math,k) for k in ['sin','cos','tan','asin','acos','atan','sqrt']}; NS['abs']=abs
 def pi_lbl(k):  # k multiples of pi/2
@@ -129,7 +132,7 @@ for l in ALL:
     if 'g' in l: l['gs']=[plot(g) for g in l['g']]; del l['g']
 for l in ALL: l['intro']=INTRO[l['s']]; l['qs']=[]
 data=json.dumps(ALL,ensure_ascii=False).replace('</','<\\/')
-tpl=open(os.path.join(SRC,'template.html'),encoding='utf-8').read()
-css=open(os.path.join(SRC,'style.css'),encoding='utf-8').read()
+tpl=open(os.path.join(SRC,'page_template.html'),encoding='utf-8').read()
+css=open(os.path.join(SRC,'page_style.css'),encoding='utf-8').read()
 out=tpl.replace('/*__CSS__*/',css).replace('__DATA__',data)
 open(os.path.join(ROOT,'index.html'),'w',encoding='utf-8').write(out); print(len(out))
