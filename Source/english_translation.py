@@ -1162,4 +1162,137 @@ ENGLISH={
     'Arithmetic: add a constant $d$, and $a_n=a+(n-1)d$. Geometric: multiply by a constant $r$, and $a_n=ar^{n-1}$.',
 'الكيكة: كل مرة ناكل نص الباقي، والمجموع يقرب من \u20661\u2069 ولا يتعداه':
     'The cake: each time we eat half of what is left, and the total gets closer to 1 and never goes past it',
+
+# ---- Step explanations added in the full audit ----
+'نفس الطريقة: نضرب في π/180 ونختصر':
+    'Same method: multiply by π/180 and simplify',
+'الإشارة السالبة تبقى مثل ما هي':
+    'The negative sign stays as it is',
+'نحوّل زاوية الصغير للراديان لأن s = rθ يبغى راديان':
+    'Convert the small gear\'s angle to radians, because s = rθ needs radians',
+'الترسين يقطعون نفس طول القوس: r θ للكبير = r θ للصغير':
+    'Both gears cover the same arc length: r θ of the large = r θ of the small',
+'نرجعها للدرجات بالضرب في 180/π':
+    'Convert back to degrees by multiplying by 180/π',
+'السرعة الخطية v = rω':
+    'Linear speed v = rω',
+'المقابل ÷ الوتر، المجاور ÷ الوتر، المقابل ÷ المجاور':
+    'Opposite ÷ hypotenuse, adjacent ÷ hypotenuse, opposite ÷ adjacent',
+'tan = المقابل ÷ المجاور، و cot مقلوبه':
+    'tan = opposite ÷ adjacent, and cot is its reciprocal',
+'نرسم المثلث ونطلّع الضلع الثالث بفيثاغورس':
+    'Draw the triangle and find the third side with Pythagoras',
+'نضرب طرفين في وسطين':
+    'Cross-multiply',
+'sec نفس إشارة cos، و cos سالب في الربع الثاني':
+    'sec has the same sign as cos, and cos is negative in QII',
+'نطرح 360 عشان نوصل لزاوية Coterminal أصغر':
+    'Subtract 360 to reach a smaller coterminal angle',
+'نكتب v ككسر على 1: المجاور ÷ الوتر':
+    'Write v as a fraction over 1: adjacent ÷ hypotenuse',
+'المقابل = √(1 − v²) بفيثاغورس، وسالب في الربع الثالث':
+    'Opposite = √(1 − v²) by Pythagoras, negative in QIII',
+'نوحّد المقامات ونجمع':
+    'Use a common denominator and add',
+'فردية × زوجية = فردية':
+    'Odd × even = odd',
+'زوجية × زوجية = زوجية':
+    'Even × even = even',
+'ما تساوي f(x) ولا −f(x)':
+    'It equals neither f(x) nor −f(x)',
+'tan = sin ÷ cos، و cos²t = 1 − sin²t':
+    'tan = sin ÷ cos, and cos²t = 1 − sin²t',
+'sec = 1 ÷ cos، و sin²t = 1 − cos²t':
+    'sec = 1 ÷ cos, and sin²t = 1 − cos²t',
+'قيم sin عند النقاط الخمس':
+    'Values of sin at the five points',
+'الزاوية من 0 إلى 2π تعطينا دورة كاملة':
+    'The angle from 0 to 2π gives one full period',
+'نقسم الدورة لأربعة أجزاء، و −2 تقلب القيم':
+    'Split the period into four parts; −2 flips the values',
+'نعد نقاط التقاطع على الرسم':
+    'Count the intersection points on the graph',
+'نضرب قيم sin في −2':
+    'Multiply the sin values by −2',
+'يبدأ من قيمة صغرى، فنستخدم −cos':
+    'It starts at a minimum, so we use −cos',
+'نفس الرسم بـ sin مع إزاحة':
+    'The same graph using sin with a shift',
+'cos/sin = cot و 1/sin = csc':
+    'cos/sin = cot and 1/sin = csc',
+'نعوّض x = sin θ، و 1 − sin²θ = cos²θ':
+    'Substitute x = sin θ, and 1 − sin²θ = cos²θ',
+'180 + 60 في الثالث و 360 − 60 في الرابع':
+    '180 + 60 in QIII and 360 − 60 in QIV',
+'180 − 45 في الثاني و 360 − 45 في الرابع':
+    '180 − 45 in QII and 360 − 45 in QIV',
+'sin ما يطلع برا [−1, 1]':
+    'sin never goes outside [−1, 1]',
+'نحلل التربيعية':
+    'Factor the quadratic',
+'|u| = √(a² + b²)':
+    '|u| = √(a² + b²)',
+'cos 270 = 0 و sin 270 = −1':
+    'cos 270 = 0 and sin 270 = −1',
+'330 في الربع الرابع: cos موجب و sin سالب':
+    '330 is in QIV: cos positive and sin negative',
+'ناخذ الجذر':
+    'Take the square root',
+'نعوّض y = 2':
+    'Substitute y = 2',
+'نعوّض y = 2 في وحدة من المعادلات':
+    'Substitute y = 2 into one of the equations',
+'نجمع: x و y راحوا، والجملة خطأ':
+    'Add: x and y cancel, and the statement is false',
+'نحل الثانية لـ y':
+    'Solve the second equation for y',
+'أو نحلها لـ x':
+    'Or solve it for x',
+'نعوّض y في الأولى ونحلل':
+    'Substitute y into the first equation and factor',
+'نعوّض كل x في y = x + 4':
+    'Substitute each x into y = x + 4',
+'نعوّض x = 0 في الأولى':
+    'Substitute x = 0 into the first equation',
+'نطرح عشان تروح x² و y²':
+    'Subtract so that x² and y² cancel',
+'نعوّض y = 6/x في الثانية ونضرب في x²':
+    'Substitute y = 6/x into the second equation and multiply by x²',
+'تربيعية في x² نحللها':
+    'A quadratic in x², factor it',
+'نطلّع y لكل x':
+    'Find y for each x',
+'نحل الخطية لـ y ونعوّض في الدائرة':
+    'Solve the line for y and substitute into the circle',
+'نعوّض كل x في y = 5 − 2x':
+    'Substitute each x into y = 5 − 2x',
+'نخلي 1 قائد في الصف الثاني ونصفّر تحته':
+    'Make a leading 1 in row 2 and clear below it',
+'نصفّر تحت أول 1':
+    'Clear the entries below the first 1',
+'نصفّر فوق وتحت الـ 1 الثاني':
+    'Clear above and below the second 1',
+'نصفّر x في الصف الثاني والثالث':
+    'Clear x in rows 2 and 3',
+'نخلي 1 قائد ونصفّر فوقه وتحته':
+    'Make a leading 1 and clear above and below it',
+'أعمدة A لازم تساوي صفوف B':
+    'The columns of A must equal the rows of B',
+'نحسب كل عنصر':
+    'Compute each entry',
+'صف من C في عمود من D':
+    'A row of C times a column of D',
+'نضرب كل عنصر في ½':
+    'Multiply each entry by ½',
+'المجال بين الرأسين، والمدى بين طرفي المحور الأصغر':
+    'The domain is between the vertices, the range between the ends of the minor axis',
+'أفقي: x ما يجي بين الرأسين':
+    'Horizontal: x never lies between the vertices',
+'نعوّض n = 100':
+    'Substitute n = 100',
+'نعوّض a₂ = 9':
+    'Substitute a₂ = 9',
+
+# ---- Step explanations added in the full audit ----
+
 }

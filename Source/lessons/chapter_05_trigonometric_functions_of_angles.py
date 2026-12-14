@@ -55,11 +55,11 @@ ex=[
     ],
     [
       r"210^\circ\times\frac{\pi}{180^\circ}=\frac{7\pi}{6}\text{ rad}",
-      r"",
+      r"نفس الطريقة: نضرب في π/180 ونختصر",
     ],
     [
       r"-120^\circ\times\frac{\pi}{180^\circ}=-\frac{2\pi}{3}\text{ rad}",
-      r"",
+      r"الإشارة السالبة تبقى مثل ما هي",
     ],
   ]),
   dict(q=r"Convert to degrees: $\frac{11\pi}{12}$, $-\frac{5\pi}{6}$", s=[
@@ -117,12 +117,12 @@ ex=[
   ]),
   dict(q=r"Two gears: the smaller (radius $3.6$ in) drives the larger (radius $5.4$ in). If the smaller rotates $150^\circ$, how many degrees does the larger rotate?", s=[
     [r"s_L=s_s\Rightarrow r_L\theta_L=r_s\theta_s", r"لهم نفس طول القوس"],
-    [r"150^\circ\times\frac{\pi}{180^\circ}=\frac{5\pi}{6}", r""],
+    [r"150^\circ\times\frac{\pi}{180^\circ}=\frac{5\pi}{6}", r"نحوّل زاوية الصغير للراديان لأن s = rθ يبغى راديان"],
     [
       r"(5.4)\theta_L=(3.6)\left(\frac{5\pi}{6}\right)\Rightarrow\theta_L=\frac{5\pi}{9}\text{ rad}",
-      r"",
+      r"الترسين يقطعون نفس طول القوس: r θ للكبير = r θ للصغير",
     ],
-    [r"\frac{5\pi}{9}\times\frac{180^\circ}{\pi}=100^\circ", r""],
+    [r"\frac{5\pi}{9}\times\frac{180^\circ}{\pi}=100^\circ", r"نرجعها للدرجات بالضرب في 180/π"],
   ], a=r"100^\circ"),
   dict(q=r"Find the radius of the larger wheel if the smaller wheel (radius $3$ in) rotates $120^\circ$ when the larger rotates $45^\circ$", s=[
     [r"r_s\theta_s=r_L\theta_L", r"نفس طول القوس"],
@@ -142,7 +142,7 @@ ex=[
       r"\omega=120\frac{\text{rev}}{\text{min}}\cdot\frac{2\pi\text{ rad}}{1\text{ rev}}\cdot\frac{1\text{ min}}{60\text{ s}}=4\pi\text{ rad/s}",
       r"نحوّل الدورات لراديان والدقائق لثواني",
     ],
-    [r"v=r\omega=(5)(4\pi)=20\pi\text{ in/s}", r""],
+    [r"v=r\omega=(5)(4\pi)=20\pi\text{ in/s}", r"السرعة الخطية v = rω"],
   ], a=r"\omega=4\pi\text{ rad/s},\ v=20\pi\text{ in/s}"),
   dict(q=r"Each tire of a car has radius $40$ cm and rotates at $500$ rev/min. Find the speed of the car in km/h", s=[
     [
@@ -226,7 +226,7 @@ ex=[
     [r"r=\sqrt{3^2+2^2}=\sqrt{13}", r"فيثاغورس"],
     [
       r"\sin\theta=\frac{2}{\sqrt{13}},\ \cos\theta=\frac{3}{\sqrt{13}},\ \tan\theta=\frac23",
-      r"",
+      r"المقابل ÷ الوتر، المجاور ÷ الوتر، المقابل ÷ المجاور",
     ],
     [
       r"\csc\theta=\frac{\sqrt{13}}{2},\ \sec\theta=\frac{\sqrt{13}}{3},\ \cot\theta=\frac32",
@@ -258,7 +258,7 @@ ex=[
       r"\sin\theta=\frac13,\ \cos\theta=\frac{2\sqrt2}{3},\ \sec\theta=\frac{3}{2\sqrt2}",
       r"sin مقلوب csc، و cos = المجاور ÷ الوتر، و sec مقلوب cos",
     ],
-    [r"\tan\theta=\frac{1}{2\sqrt2},\ \cot\theta=2\sqrt2", r""],
+    [r"\tan\theta=\frac{1}{2\sqrt2},\ \cot\theta=2\sqrt2", r"tan = المقابل ÷ المجاور، و cot مقلوبه"],
   ]),
   dict(q=r"Find: $\cot30^\circ$, $\csc45^\circ$, $\sec60^\circ$, $\cot45^\circ$", s=[
     [r"\cot30^\circ=\sqrt3,\quad \csc45^\circ=\sqrt2", r""],
@@ -293,13 +293,13 @@ ex=[
   dict(q=r"An airplane flies $6000$ ft above ground. The angle of depression to the base of a tree is $\theta$ with $\sin\theta=\frac{5}{13}$. How far horizontally must it move to be directly over the tree?", s=[
     [
       r"\sin\theta=\frac{5}{13}\Rightarrow \text{triangle } 5,12,13\Rightarrow\tan\theta=\frac{5}{12}",
-      r"",
+      r"نرسم المثلث ونطلّع الضلع الثالث بفيثاغورس",
     ],
     [
       r"\tan\theta=\frac{6000}{x}\Rightarrow\frac{5}{12}=\frac{6000}{x}",
       r"المقابل = الارتفاع، والمجاور = المسافة الأفقية",
     ],
-    [r"x=\frac{(12)(6000)}{5}=14400\text{ ft}", r""],
+    [r"x=\frac{(12)(6000)}{5}=14400\text{ ft}", r"نضرب طرفين في وسطين"],
   ]),
   dict(q=r"From the top of a $28$ m building, the angle of elevation to the top of a taller building is $45^\circ$ and the angle of depression to its bottom is $30^\circ$. Find the height of the taller building", s=[
     [
@@ -398,7 +398,7 @@ ex=[
   dict(q=r"Determine the sign of $\cos120^\circ$, $\tan260^\circ$, $\sec\frac{3\pi}{4}$, $\cot\frac{10\pi}{3}$", s=[
     [r"\cos120^\circ:\ \text{QII}\Rightarrow -", r"في الربع الثاني بس sin و csc موجبين"],
     [r"\tan260^\circ:\ \text{QIII}\Rightarrow +", r"في الربع الثالث tan و cot موجبين"],
-    [r"\frac\pi2<\frac{3\pi}{4}<\pi:\ \text{QII}\Rightarrow\sec\ -", r""],
+    [r"\frac\pi2<\frac{3\pi}{4}<\pi:\ \text{QII}\Rightarrow\sec\ -", r"sec نفس إشارة cos، و cos سالب في الربع الثاني"],
     [
       r"\frac{10\pi}{3}-2\pi=\frac{4\pi}{3},\ \pi<\frac{4\pi}{3}<\frac{3\pi}{2}:\ \text{QIII}\Rightarrow\cot\ +",
       r"أكبر من 2π، فنطرح 2π أول",
@@ -424,7 +424,7 @@ ex=[
       r"\sin120^\circ=(+)\sin(180^\circ-120^\circ)=\sin60^\circ=\frac{\sqrt3}{2}",
       r"QII: sin موجب",
     ],
-    [r"\tan675^\circ=\tan(675^\circ-360^\circ)=\tan315^\circ", r""],
+    [r"\tan675^\circ=\tan(675^\circ-360^\circ)=\tan315^\circ", r"نطرح 360 عشان نوصل لزاوية Coterminal أصغر"],
     [r"=(-)\tan(360^\circ-315^\circ)=-\tan45^\circ=-1", r"QIV: tan سالب"],
     [r"\cos\frac{5\pi}{4}=(-)\cos\frac\pi4=-\frac{\sqrt2}{2}", r"QIII: cos سالب"],
   ]),
@@ -441,9 +441,9 @@ ex=[
     [r"4(u^2+v)=4\left(\frac34+0\right)=3", r""],
   ], a=r"3"),
   dict(q=r"If $\cos\theta=v$ and $\theta$ is in the 3rd quadrant, find $\tan\theta$", s=[
-    [r"\cos\theta=\frac v1\Rightarrow \text{hyp}=1,\ \text{adj}=v", r""],
+    [r"\cos\theta=\frac v1\Rightarrow \text{hyp}=1,\ \text{adj}=v", r"نكتب v ككسر على 1: المجاور ÷ الوتر"],
     [r"\text{opp}=-\sqrt{1-v^2}", r"في الربع الثالث y سالبة"],
-    [r"\tan\theta=\frac{-\sqrt{1-v^2}}{v}", r""],
+    [r"\tan\theta=\frac{-\sqrt{1-v^2}}{v}", r"المقابل = √(1 − v²) بفيثاغورس، وسالب في الربع الثالث"],
   ]),
 ],
 mist=[

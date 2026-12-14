@@ -67,7 +67,7 @@ ex=[
       r"=\frac{\cos x(\cos x+1)}{\sin^2x(\cos x+1)}=\frac{\cos x}{\sin^2x}",
       r"عامل مشترك (cos x + 1) ويختصر",
     ],
-    [r"=\cot x\csc x=\cos x\csc^2x", r""],
+    [r"=\cot x\csc x=\cos x\csc^2x", r"cos/sin = cot و 1/sin = csc"],
   ]),
   dict(q=r"If $A=3\sin^2\alpha+3\cos^2\alpha$ and $B=4\cot^2\alpha-4\csc^2\alpha$, find $A+B$", s=[
     [r"A=3(1)=3", r""],
@@ -93,7 +93,7 @@ ex=[
   dict(q=r"Substitute and simplify ($0\le\theta\le\frac\pi2$): $\dfrac{x}{\sqrt{1-x^2}},\ x=\sin\theta$", s=[
     [
       r"\frac{\sin\theta}{\sqrt{1-\sin^2\theta}}=\frac{\sin\theta}{\sqrt{\cos^2\theta}}=\frac{\sin\theta}{|\cos\theta|}",
-      r"",
+      r"نعوّض x = sin θ، و 1 − sin²θ = cos²θ",
     ],
     [r"=\frac{\sin\theta}{\cos\theta}=\tan\theta", r"cos موجب في الربع الأول"],
   ]),
@@ -202,7 +202,7 @@ steps=[
 ],
 ex=[
   dict(q=r"Find $\cos(-75^\circ)$", s=[
-    [r"\cos75^\circ=\cos(30^\circ+45^\circ)", r"cos زوجية"],
+    [r"\cos(-75^\circ)=\cos75^\circ=\cos(30^\circ+45^\circ)", r"cos زوجية"],
     [
       r"=\cos30^\circ\cos45^\circ-\sin30^\circ\sin45^\circ=\left(\tfrac{\sqrt3}2\right)\left(\tfrac{\sqrt2}2\right)-\left(\tfrac12\right)\left(\tfrac{\sqrt2}2\right)",
       r"قانون cos(A + B)",
@@ -530,7 +530,7 @@ key=[
   [r"All solutions (period 2π)", r"x=\theta+2n\pi", r""],
   [r"All solutions (difference π)", r"x=\tfrac\pi2+n\pi,\quad x=\tfrac\pi4+n\pi", r"لما الحلين بينهم π بالضبط"],
   [r"Multiple angle", r"x\in[0,2\pi)\Rightarrow kx\in[0,2k\pi)", r""],
-  [r"Range check", r"\sin x=2\notin[-1,1]\Rightarrow\text{no solution}", r""],
+  [r"Range check", r"\sin x=2\notin[-1,1]\Rightarrow\text{no solution}", r"sin ما يطلع برا [−1, 1]"],
 ],
 steps=[
   r"خلّ المعادلة دالة وحدة وزاوية وحدة (استخدم المتطابقات أو قانون الضعف أو Reduction formula).",
@@ -543,11 +543,11 @@ ex=[
   dict(q=r"Find all $\theta$ in $[0,360^\circ)$: $\sin\theta=-\frac{\sqrt3}2$ and $\tan\theta=-1$", s=[
     [
       r"\sin<0:\ \text{QIII, QIV},\ \theta'=60^\circ\Rightarrow\theta=240^\circ,\ 300^\circ",
-      r"",
+      r"180 + 60 في الثالث و 360 − 60 في الرابع",
     ],
     [
       r"\tan<0:\ \text{QII, QIV},\ \theta'=45^\circ\Rightarrow\theta=135^\circ,\ 315^\circ",
-      r"",
+      r"180 − 45 في الثاني و 360 − 45 في الرابع",
     ],
   ]),
   dict(q=r"Solve $\cos x\cot x=-\cos x$ over $[0,360^\circ)$", s=[
@@ -557,7 +557,7 @@ ex=[
   ]),
   dict(q=r"Solve $\sin^2x-\sin x-2=0$ over $[0,2\pi)$", s=[
     [r"(\sin x-2)(\sin x+1)=0", r"تربيعية في sin x، نحللها"],
-    [r"\sin x=2\notin[-1,1]\Rightarrow\text{no solution}", r""],
+    [r"\sin x=2\notin[-1,1]\Rightarrow\text{no solution}", r"sin ما يطلع برا [−1, 1]"],
     [r"\sin x=-1\Rightarrow x=\frac{3\pi}2", r"sin x = −1 عند أسفل الدائرة"],
   ]),
   dict(q=r"Solve $\cot x-\sqrt3=\csc x$ over $[0,2\pi)$", s=[
@@ -588,7 +588,7 @@ ex=[
   ]),
   dict(q=r"Solve $\cos2x=\sin x$ over $[0,2\pi)$", s=[
     [r"1-2\sin^2x=\sin x\Rightarrow2\sin^2x+\sin x-1=0", r"زاوية وحدة ودالة وحدة"],
-    [r"(2\sin x-1)(\sin x+1)=0", r""],
+    [r"(2\sin x-1)(\sin x+1)=0", r"نحلل التربيعية"],
     [
       r"\sin x=\tfrac12\Rightarrow x=\tfrac\pi6,\ \tfrac{5\pi}6;\quad\sin x=-1\Rightarrow x=\tfrac{3\pi}2",
       r"sin موجب في الأول والثاني",

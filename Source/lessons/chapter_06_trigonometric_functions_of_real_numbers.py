@@ -43,23 +43,23 @@ ex=[
     [r"\sec(-\theta)=\sec\theta=-\frac53", r"sec زوجية"],
     [
       r"-\frac45+\left(-\frac53\right)=\frac{-12-25}{15}=-\frac{37}{15}",
-      r"",
+      r"نوحّد المقامات ونجمع",
     ],
   ]),
   dict(q=r"Even, odd, or neither: $x^2\sin x$, $\sin x\cos x$, $|x|\cos x$, $x^3+\cos x$", s=[
     [r"x^2\sin x:\ \text{odd}", r"زوجي × فردي = فردي"],
-    [r"\sin x\cos x:\ \text{odd}", r""],
-    [r"|x|\cos x:\ \text{even}", r""],
+    [r"\sin x\cos x:\ \text{odd}", r"فردية × زوجية = فردية"],
+    [r"|x|\cos x:\ \text{even}", r"زوجية × زوجية = زوجية"],
     [
       r"f(-x)=-x^3+\cos x\ne f(x),\ \ne -f(x)\Rightarrow\text{neither}",
-      r"",
+      r"ما تساوي f(x) ولا −f(x)",
     ],
   ]),
   dict(q=r"Write $\tan^2t$ in terms of $\sin t$, and $\sec^2t\sin^2t$ in terms of $\cos t$", s=[
-    [r"\tan^2t=\frac{\sin^2t}{\cos^2t}=\frac{\sin^2t}{1-\sin^2t}", r""],
+    [r"\tan^2t=\frac{\sin^2t}{\cos^2t}=\frac{\sin^2t}{1-\sin^2t}", r"tan = sin ÷ cos، و cos²t = 1 − sin²t"],
     [
       r"\sec^2t\sin^2t=\frac{1}{\cos^2t}\sin^2t=\tan^2t=\frac{1-\cos^2t}{\cos^2t}",
-      r"",
+      r"sec = 1 ÷ cos، و sin²t = 1 − cos²t",
     ],
   ]),
 ],
@@ -127,7 +127,7 @@ ex=[
   dict(q=r"Graph $y=-3\sin2x$ over one period", s=[
     [r"0\le2x<2\pi\Rightarrow0\le x<\pi", r"الدورة = 2π ÷ 2 = π"],
     [r"x:\ 0,\ \tfrac\pi4,\ \tfrac\pi2,\ \tfrac{3\pi}{4},\ \pi", r"نقسم الدورة لأربع أجزاء"],
-    [r"\sin2x:\ 0,\ 1,\ 0,\ -1,\ 0", r""],
+    [r"\sin2x:\ 0,\ 1,\ 0,\ -1,\ 0", r"قيم sin عند النقاط الخمس"],
     [r"y:\ 0,\ -3,\ 0,\ 3,\ 0", r"اضرب في −3"],
   ]),
   dict(q=r"Graph $y=\sin(-x)$ over $[-2\pi,2\pi]$", s=[
@@ -154,9 +154,9 @@ ex=[
     [r"y:\ 0,\ -3,\ 0,\ -3,\ 0\Rightarrow R=[-3,0]", r"max = 0 , min = −3"],
   ]),
   dict(q=r"Find the number of points of intersection of $y=1$ and $y=-2\sin\frac{\pi x}{3}$ in $[-3,9]$", s=[
-    [r"0\le\frac{\pi x}{3}\le2\pi\Rightarrow0\le x\le6", r""],
-    [r"x:\ 0,\ 1.5,\ 3,\ 4.5,\ 6\quad y:\ 0,\ -2,\ 0,\ 2,\ 0", r""],
-    [r"\text{draw on }[-3,9]\text{ with the line }y=1", r""],
+    [r"0\le\frac{\pi x}{3}\le2\pi\Rightarrow0\le x\le6", r"الزاوية من 0 إلى 2π تعطينا دورة كاملة"],
+    [r"x:\ 0,\ 1.5,\ 3,\ 4.5,\ 6\quad y:\ 0,\ -2,\ 0,\ 2,\ 0", r"نقسم الدورة لأربعة أجزاء، و −2 تقلب القيم"],
+    [r"\text{draw on }[-3,9]\text{ with the line }y=1", r"نعد نقاط التقاطع على الرسم"],
   ], a=r"4\text{ points}"),
   dict(q=r"If $b>0$, the period of $f(x)=a\cos bx$ is $6$ and $f(3)=4$, find $f\left(\frac72\right)$", s=[
     [r"\frac{2\pi}{|b|}=6\Rightarrow b=\frac\pi3", r""],
@@ -181,7 +181,7 @@ ex=[
   ]),
   dict(q=r"Graph $y=4-2\sin(3x-\pi)$ over two periods", s=[
     [r"0\le3x-\pi\le2\pi\Rightarrow\frac\pi3\le x\le\pi", r"بداية ونهاية الدورة"],
-    [r"-2\sin:\ 0,\ -2,\ 0,\ 2,\ 0", r""],
+    [r"-2\sin:\ 0,\ -2,\ 0,\ 2,\ 0", r"نضرب قيم sin في −2"],
     [r"y:\ 4,\ 2,\ 4,\ 6,\ 4", r"أضف 4"],
   ]),
   dict(q=r"Write the equation of the graph (max $5$, min $1$, starts at a minimum at $x=0$, period $\pi$) in the form $a\cos(bx+c)+d$ and $a\sin(bx+c)+d$", s=[
@@ -193,12 +193,12 @@ ex=[
       r"\cos:\ a=-2\ (\text{reflection}),\ -\tfrac cb=0\Rightarrow c=0",
       r"الرسمة تبدأ من قاع، و cos تبدأ من قمة، فنعكسها",
     ],
-    [r"y=-2\cos(2x)+3", r""],
+    [r"y=-2\cos(2x)+3", r"يبدأ من قيمة صغرى، فنستخدم −cos"],
     [
       r"\sin:\ a=2,\ -\tfrac cb=\tfrac\pi4\Rightarrow c=-\tfrac\pi2\Rightarrow y=2\sin\left(2x-\tfrac\pi2\right)+3",
       r"sin تبدأ من المنتصف طالعة، وأول منتصف طالع بعد القاع عند ربع الدورة π/4",
     ],
-    [r"\text{or } y=-2\sin\left(2x+\tfrac\pi2\right)+3", r""],
+    [r"\text{or } y=-2\sin\left(2x+\tfrac\pi2\right)+3", r"نفس الرسم بـ sin مع إزاحة"],
   ]),
   dict(q=r"Find the amplitude, period, phase shift, vertical shift and range of $y=\frac12+3\cos\left(2x+\frac\pi4\right)$", s=[
     [r"\text{amplitude}=|3|=3,\quad\text{period}=\frac{2\pi}{2}=\pi", r""],
@@ -363,7 +363,7 @@ key=[
     r"D=(-\infty,-1]\cup[1,\infty),\ R=\left[0,\tfrac\pi2\right)\cup\left[\pi,\tfrac{3\pi}2\right)",
     r"",
   ],
-  [r"csc⁻¹ x", r"D=(-\infty,-1]\cup[1,\infty)", r""],
+  [r"csc⁻¹ x", r"D=(-\infty,-1]\cup[1,\infty),\ R=\left(0,\tfrac\pi2\right]\cup\left(\pi,\tfrac{3\pi}2\right]", r""],
   [r"Definition", r"y=\sin^{-1}x\iff\sin y=x,\ -\tfrac\pi2\le y\le\tfrac\pi2", r""],
   [r"Definition", r"y=\cos^{-1}x\iff\cos y=x,\ 0\le y\le\pi", r""],
   [r"f(f⁻¹(x))", r"\sin(\sin^{-1}x)=x", r"صحيحة إذا x داخل [−1, 1]، غيرها undefined"],

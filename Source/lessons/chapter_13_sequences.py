@@ -25,7 +25,7 @@ steps=[
 ex=[
   dict(q=r"Find the first five terms and the 100th term: (a) $a_n=2n-1$ (d) $r_n=\frac{(-1)^n}{2^n}$", s=[
     [r"a_1=2(1)-1=1,\ a_2=3,\ a_3=5,\ a_4=7,\ a_5=9", r"نعوّض n = 1, 2, 3, 4, 5"],
-    [r"a_{100}=2(100)-1=199", r""],
+    [r"a_{100}=2(100)-1=199", r"نعوّض n = 100"],
     [
       r"r_1=\frac{(-1)^1}{2^1}=-\frac12,\ r_2=\frac14,\ r_3=-\frac18,\ r_4=\frac1{16},\ r_5=-\frac1{32}",
       r"الإشارة تتناوب بسبب (−1)ⁿ",
@@ -34,7 +34,7 @@ ex=[
   ]),
   dict(q=r"$a_1=1$ and $a_n=3(a_{n-1}+2)$. Find the first five terms", s=[
     [r"a_2=3(a_1+2)=3(1+2)=9", r"نعوّض الحد اللي قبله"],
-    [r"a_3=3(a_2+2)=3(9+2)=33", r""],
+    [r"a_3=3(a_2+2)=3(9+2)=33", r"نعوّض a₂ = 9"],
     [r"a_4=3(33+2)=105,\ a_5=3(105+2)=321", r"كل حد من اللي قبله"],
   ], a=r"1,\ 9,\ 33,\ 105,\ 321"),
   dict(q=r"Find the first four partial sums and the nth partial sum of $a_n=\frac1n-\frac1{n+1}$", s=[
@@ -169,7 +169,7 @@ ex=[
       r"=\frac{7\left(\frac{665}{729}\right)}{\frac53}=\frac{7(665)}{5(243)}",
       r"نبسط",
     ],
-  ], a=r"\frac{7(133)}{243}"),
+  ], a=r"\frac{7(133)}{243}=\frac{931}{243}"),
   dict(q=r"Find the fraction that represents $2.3\overline{51}$", s=[
     [
       r"2.3\overline{51}=2.3+0.0515151\ldots=2.3+\frac{51}{1000}+\frac{51}{100000}+\cdots",
@@ -177,7 +177,7 @@ ex=[
     ],
     [r"\text{infinite geometric: }a=\frac{51}{1000},\ r=\frac1{100}", r"كل حد = اللي قبله ÷ 100"],
     [r"S=\frac a{1-r}=\frac{51/1000}{99/100}=\frac{51}{990}", r"|r| < 1، فنستخدم S = a/(1 − r)"],
-  ], a=r"\frac{23}{10}+\frac{51}{990}"),
+  ], a=r"\frac{23}{10}+\frac{51}{990}=\frac{2328}{990}=\frac{388}{165}"),
 ],
 mist=[
   [r"a_n=ar^n", r"a_n=ar^{n-1}", r"الحد الأول $a$ ما فيه $r$."],

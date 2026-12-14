@@ -66,7 +66,7 @@ ex=[
     ],
     [
       r"\tfrac12R_2:\ [0\ 1\ 4\mid-7];\quad\tfrac15R_3:\ [0\ 1\ 2\mid-3];\quad R_2-R_3\to R_3:\ [0\ 0\ 2\mid-4]",
-      r"",
+      r"نخلي 1 قائد في الصف الثاني ونصفّر تحته",
     ],
     [
       r"z=-2;\quad y+4(-2)=-7\Rightarrow y=1;\quad x+2(1)-(-2)=1\Rightarrow x=-3",
@@ -87,28 +87,28 @@ ex=[
   dict(q=r"Solve $x-3y+2z=12,\ 2x-5y+5z=14,\ x-2y+3z=20$", s=[
     [
       r"-2R_1+R_2\to R_2:\ [0\ 1\ 1\mid-10];\quad R_1-R_3\to R_3:\ [0\ -1\ -1\mid-8]",
-      r"",
+      r"نصفّر تحت أول 1",
     ],
     [
       r"R_1+3R_2\to R_1:\ [1\ 0\ 5\mid-18];\quad R_2+R_3\to R_3:\ [0\ 0\ 0\mid-18]",
-      r"",
+      r"نصفّر فوق وتحت الـ 1 الثاني",
     ],
     [r"R_3:\ 0=-18\ \text{False}", r"0 = −18 مستحيل"],
   ], a=r"\text{No solution (inconsistent)}"),
   dict(q=r"Find the complete solution of $-3x-5y+36z=10,\ -x+7z=5,\ x+y-10z=-4$", s=[
     [
       r"R_1-3R_2\to R_2:\ [0\ -5\ 15\mid-5];\quad R_2+R_3\to R_3:\ [0\ 1\ -3\mid1]",
-      r"",
+      r"نصفّر x في الصف الثاني والثالث",
     ],
     [
       r"-\tfrac15R_2:\ [0\ 1\ -3\mid1];\quad R_1+5R_2\to R_1:\ [-3\ 0\ 21\mid15];\quad R_2-R_3\to R_3:\ [0\ 0\ 0\mid0]",
-      r"",
+      r"نخلي 1 قائد ونصفّر فوقه وتحته",
     ],
     [
       r"0=0\ \text{(dependent)};\quad y-3z=1\Rightarrow y=3z+1;\quad-3x+21z=15\Rightarrow x=7z-5",
       r"z متغير مو قائد، فنكتب x و y بدلالته",
     ],
-    [r"z=0\to(-5,1,0),\ z=1\to(2,4,1),\ z=-1\to(-12,-2,-1)", r""],
+    [r"z=0\to(-5,1,0),\ z=1\to(2,4,1),\ z=-1\to(-12,-2,-1)", r"أمثلة على حلول"],
   ], a=r"\{(7z-5,\ 3z+1,\ z),\ z\in\mathbb R\}"),
 ],
 mist=[
@@ -166,18 +166,18 @@ ex=[
   dict(q=r"Let $A=\begin{bmatrix}3&-4&5\\1&0&-6\end{bmatrix}$, $B=\begin{bmatrix}4&1\\-3&8\end{bmatrix}$. Find $AB$ and $BA$ if possible", s=[
     [
       r"A_{2\times3}\cdot B_{2\times2}:\ 3\ne2\Rightarrow\text{can't be multiplied}",
-      r"",
+      r"أعمدة A لازم تساوي صفوف B",
     ],
     [
       r"BA=\begin{bmatrix}4(3)+1(1)&4(-4)+1(0)&4(5)+1(-6)\\-3(3)+8(1)&-3(-4)+8(0)&-3(5)+8(-6)\end{bmatrix}",
       r"B₂ₓ₂ · A₂ₓ₃ ينفع: 2 = 2، والناتج 2×3",
     ],
-    [r"=\begin{bmatrix}13&-16&14\\-1&12&-63\end{bmatrix}_{2\times3}", r""],
+    [r"=\begin{bmatrix}13&-16&14\\-1&12&-63\end{bmatrix}_{2\times3}", r"نحسب كل عنصر"],
   ]),
   dict(q=r"Let $C=\begin{bmatrix}2&-5\\-6&1\end{bmatrix}$, $D=\begin{bmatrix}3&-4\\2&3\end{bmatrix}$. Find $CD$ and $DC$", s=[
     [
       r"CD=\begin{bmatrix}6-10&-8-15\\-18+2&24+3\end{bmatrix}=\begin{bmatrix}-4&-23\\-16&27\end{bmatrix}",
-      r"",
+      r"صف من C في عمود من D",
     ],
     [
       r"DC=\begin{bmatrix}6+24&-15-4\\4-18&-10+3\end{bmatrix}=\begin{bmatrix}30&-19\\-14&-7\end{bmatrix}",
@@ -203,7 +203,7 @@ ex=[
       r"X=\tfrac12(B-3A)=\tfrac12\begin{bmatrix}-12&-10&-3\\-14&12&-8\end{bmatrix}",
       r"نطرح 3A من الطرفين ونقسم على 2",
     ],
-    [r"=\begin{bmatrix}-6&-5&-\frac32\\-7&6&-4\end{bmatrix}", r""],
+    [r"=\begin{bmatrix}-6&-5&-\frac32\\-7&6&-4\end{bmatrix}", r"نضرب كل عنصر في ½"],
   ]),
   dict(q=r"If $C=\begin{bmatrix}-1&3\\2&1\\-3&-2\end{bmatrix}$, $D=\begin{bmatrix}0&-1&2\\1&2&-4\end{bmatrix}$, find the sum of all elements of $CD-I_3$", s=[
     [r"CD=\begin{bmatrix}3&7&-14\\1&0&0\\-2&-1&2\end{bmatrix}", r""],

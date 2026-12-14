@@ -130,7 +130,7 @@ ex=[
       r"V(-1,-3),(5,-3);\ F(2\pm\sqrt5,-3);\ \text{minor }(2,-5),(2,-1)",
       r"من المركز ± a و ± c و ± b",
     ],
-    [r"D=[-1,5],\ R=[-5,-1],\ e=\frac{\sqrt5}3<1", r""],
+    [r"D=[-1,5],\ R=[-5,-1],\ e=\frac{\sqrt5}3<1", r"المجال بين الرأسين، والمدى بين طرفي المحور الأصغر"],
   ]),
   dict(q=r"Write an equation: eccentricity $\frac34$, foci $(0,-9),(0,9)$", s=[
     [r"\text{vertical},\ C(0,0),\ c=9", r"البؤرتين على محور y ← رأسي، والمركز نص المسافة بينهم"],
@@ -215,7 +215,7 @@ ex=[
     [r"\text{horizontal},\ C(1,2),\ a=2,\ b=3,\ c=\sqrt{13}", r"x² موجب ← أفقي"],
     [r"V(-1,2),(3,2);\ F(1\pm\sqrt{13},2)", r"من المركز ± a و ± c"],
     [r"y-2=\pm\tfrac32(x-1)\Rightarrow3x-2y+1=0,\ 3x+2y-7=0", r"y − k = ±(b/a)(x − h)"],
-    [r"D=(-\infty,-1]\cup[3,\infty),\ R=(-\infty,\infty)", r""],
+    [r"D=(-\infty,-1]\cup[3,\infty),\ R=(-\infty,\infty)", r"أفقي: x ما يجي بين الرأسين"],
   ]),
   dict(q=r"Write an equation: foci $(\pm3\sqrt5,0)$, asymptotes $y=\pm2x$", s=[
     [r"\text{horizontal},\ C(0,0),\ c=3\sqrt5", r"البؤرتين على محور x ← أفقي"],

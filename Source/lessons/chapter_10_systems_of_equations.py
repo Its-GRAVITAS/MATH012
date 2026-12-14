@@ -28,24 +28,24 @@ ex=[
       r"x=1+2y\Rightarrow4(1+2y)-3y=14\Rightarrow5y=10\Rightarrow y=2",
       r"تعويض",
     ],
-    [r"x=1+2(2)=5", r""],
+    [r"x=1+2(2)=5", r"نعوّض y = 2"],
     [
       r"-4x+8y=-4\ (\times(-4))\ +\ 4x-3y=14\Rightarrow5y=10\Rightarrow y=2",
       r"حذف",
     ],
-    [r"x-2(2)=1\Rightarrow x=5", r""],
+    [r"x-2(2)=1\Rightarrow x=5", r"نعوّض y = 2 في وحدة من المعادلات"],
   ], a=r"S.S.=\{(5,2)\}"),
   dict(q=r"Solve $7x+3y=-5,\ -14x-6y=-10$", s=[
     [r"14x+6y=-10\ (\times2)", r"نضرب الأولى في 2 عشان نحذف"],
-    [r"\text{add: }0=-20\ \text{False}", r""],
+    [r"\text{add: }0=-20\ \text{False}", r"نجمع: x و y راحوا، والجملة خطأ"],
   ], a=r"\text{No solution}"),
   dict(q=r"Solve $-9x+3y=-24,\ 3x-y=8$", s=[
     [r"9x-3y=24\ (\times3)\Rightarrow\text{add: }0=0\ \text{True}", r"لا نهائي"],
-    [r"y=3x-8\Rightarrow S.S.=\{(x,3x-8),\ x\in\mathbb R\}", r""],
+    [r"y=3x-8\Rightarrow S.S.=\{(x,3x-8),\ x\in\mathbb R\}", r"نحل الثانية لـ y"],
     [r"x=0\to(0,-8),\ x=1\to(1,-5),\ x=2\to(2,-2)", r"أمثلة على حلول"],
     [
       r"\text{or }S.S.=\left\{\left(\tfrac{y+8}3,\ y\right);\ y\in\mathbb R\right\}",
-      r"",
+      r"أو نحلها لـ x",
     ],
   ]),
   dict(q=r"Solve $\frac1x+\frac1y=\frac{16}5,\ \frac5x+\frac4y=5$", s=[
@@ -121,26 +121,26 @@ g=[
 ex=[
   dict(q=r"Solve $x^2+y=6,\ x-y=-4$", s=[
     [r"y=x+4", r"من الخطية"],
-    [r"x^2+(x+4)=6\Rightarrow x^2+x-2=0\Rightarrow(x+2)(x-1)=0", r""],
-    [r"x=-2\Rightarrow y=2;\quad x=1\Rightarrow y=5", r""],
+    [r"x^2+(x+4)=6\Rightarrow x^2+x-2=0\Rightarrow(x+2)(x-1)=0", r"نعوّض y في الأولى ونحلل"],
+    [r"x=-2\Rightarrow y=2;\quad x=1\Rightarrow y=5", r"نعوّض كل x في y = x + 4"],
   ], a=r"\{(-2,2),(1,5)\}"),
   dict(q=r"Solve $x^2+y^2=9,\ 9x^2+4y^2=36$", s=[
     [
       r"-4x^2-4y^2=-36\ +\ 9x^2+4y^2=36\Rightarrow5x^2=0\Rightarrow x=0",
       r"حذف",
     ],
-    [r"0^2+y^2=9\Rightarrow y=\pm3", r""],
+    [r"0^2+y^2=9\Rightarrow y=\pm3", r"نعوّض x = 0 في الأولى"],
   ], a=r"\{(0,-3),(0,3)\}"),
   dict(q=r"Solve $x^2+xy+y^2=21,\ x^2-xy+y^2=9$", s=[
-    [r"\text{eq1}-\text{eq2}:\ 2xy=12\Rightarrow y=\frac6x", r""],
+    [r"\text{eq1}-\text{eq2}:\ 2xy=12\Rightarrow y=\frac6x", r"نطرح عشان تروح x² و y²"],
     [
       r"x^2-x\cdot\tfrac6x+\left(\tfrac6x\right)^2=9\ (\times x^2)\Rightarrow x^4-15x^2+36=0",
-      r"",
+      r"نعوّض y = 6/x في الثانية ونضرب في x²",
     ],
-    [r"(x^2-3)(x^2-12)=0\Rightarrow x=\pm\sqrt3,\ \pm2\sqrt3", r""],
+    [r"(x^2-3)(x^2-12)=0\Rightarrow x=\pm\sqrt3,\ \pm2\sqrt3", r"تربيعية في x² نحللها"],
     [
       r"y=\tfrac6x:\ \begin{gathered}(\sqrt3,2\sqrt3),(-\sqrt3,-2\sqrt3),\\(2\sqrt3,\sqrt3),(-2\sqrt3,-\sqrt3)\end{gathered}",
-      r"",
+      r"نطلّع y لكل x",
     ],
   ]),
   dict(q=r"Find the number of solutions of $3x^2+2xy+y^2=4,\ 4x^2+xy+y^2=4$", s=[
@@ -176,9 +176,9 @@ ex=[
     ],
   ], a=r"\{(-\sqrt6,6),(-\sqrt2\,i,-2)\}"),
   dict(q=r"Find the points of intersection of the circle $x^2+y^2-2x=1$ and the line $2x+y=5$", s=[
-    [r"y=5-2x\Rightarrow x^2+(5-2x)^2-2x=1", r""],
+    [r"y=5-2x\Rightarrow x^2+(5-2x)^2-2x=1", r"نحل الخطية لـ y ونعوّض في الدائرة"],
     [r"5x^2-22x+24=0\Rightarrow(x-2)(5x-12)=0", r"نفك ونجمع ونحلل"],
-    [r"x=2\Rightarrow y=1;\quad x=\tfrac{12}5\Rightarrow y=\tfrac15", r""],
+    [r"x=2\Rightarrow y=1;\quad x=\tfrac{12}5\Rightarrow y=\tfrac15", r"نعوّض كل x في y = 5 − 2x"],
   ], a=r"\left\{(2,1),\left(\tfrac{12}5,\tfrac15\right)\right\}"),
 ],
 mist=[

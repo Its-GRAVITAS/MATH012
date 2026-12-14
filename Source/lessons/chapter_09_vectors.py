@@ -45,7 +45,7 @@ steps=[
 ],
 ex=[
   dict(q=r"Find the magnitude and direction angle for $\vec u=\langle-4,5\rangle$", s=[
-    [r"|\vec u|=\sqrt{(-4)^2+5^2}=\sqrt{41}", r""],
+    [r"|\vec u|=\sqrt{(-4)^2+5^2}=\sqrt{41}", r"|u| = √(a² + b²)"],
     [r"\tan\theta=\frac{5}{-4}=-\frac54,\ \theta\text{ in QII}", r"a سالبة و b موجبة، فالمتجه في الربع الثاني"],
     [
       r"\theta'=\tan^{-1}\tfrac54\Rightarrow\theta=180^\circ-\tan^{-1}\tfrac54",
@@ -66,11 +66,11 @@ ex=[
     ],
     [
       r"\langle4\cos270^\circ,4\sin270^\circ\rangle=\langle0,-4\rangle",
-      r"",
+      r"cos 270 = 0 و sin 270 = −1",
     ],
     [
       r"\left\langle10\left(\tfrac{\sqrt3}2\right),10\left(-\tfrac12\right)\right\rangle=\langle5\sqrt3,-5\rangle",
-      r"",
+      r"330 في الربع الرابع: cos موجب و sin سالب",
     ],
   ]),
   dict(q=r"Let $\vec u=\langle6,-3\rangle$, $\vec v=\langle-14,8\rangle$. Find $\vec u+\vec v$, $-\frac12\vec v$, $5\vec u+2\vec v$", s=[
@@ -148,7 +148,7 @@ ex=[
       r"|u − v|² = (u − v)·(u − v)",
     ],
     [r"1-2(1)(1)\cos120^\circ+1=1+1+1=3", r"|u| = |v| = 1 لأنهم متجهات وحدة"],
-    [r"|\vec u-\vec v|=\sqrt3", r""],
+    [r"|\vec u-\vec v|=\sqrt3", r"ناخذ الجذر"],
   ]),
 ],
 mist=[

@@ -25,6 +25,8 @@ function render(el,tries=0){
   fit(el);
   renderMathInElement(el,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false},{left:"$",right:"$",display:false}],throwOnError:false,ignoredTags:["script","noscript","style","textarea","pre","option"]});
   markScroll(el);
+  // the math fonts finish loading after this, and they change the width: check again once they are in
+  if(document.fonts)document.fonts.ready.then(()=>{fit(el);markScroll(el)});
 }
 // On a small screen a diagram shrinks, so its labels would be tiny: keep them at least 10px tall (at most 1.6× their size)
 function fit(root){
