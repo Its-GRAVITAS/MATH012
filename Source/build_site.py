@@ -8,7 +8,6 @@ for f in ['lessons/chapter_05_trigonometric_functions_of_angles','lessons/chapte
           'lessons/chapter_13_sequences','diagrams/diagrams_chapters_05_to_11','diagrams/diagrams_chapters_11_to_13',
           'lesson_order','lesson_overviews','english_translation']: _load(f+'.py')
 ALL=L5+L6+L7+L9+L10+L11+L12+L13
-_load('clarity_review_fixes.py')
 COL=['#ff6a3d','#6fb3ff','#7ee0a8']
 NS={k:getattr(math,k) for k in ['sin','cos','tan','asin','acos','atan','sqrt']}; NS['abs']=abs
 def pi_lbl(k):  # k multiples of pi/2
@@ -16,7 +15,9 @@ def pi_lbl(k):  # k multiples of pi/2
     s='−' if k<0 else ''; k=abs(k)
     if k%2==0: n=k//2; return s+('π' if n==1 else f'{n}π')
     return s+('π/2' if k==1 else f'{k}π/2')
+_CLIP=[0]
 def plot(g):
+    _CLIP[0]+=1; cid=f'clip{_CLIP[0]}'
     W,H,P=560,280,34
     raw=g.get('raw'); x0,x1=g['x']; y0,y1=g['y']
     if not raw: x0,x1=x0*math.pi,x1*math.pi
@@ -40,7 +41,7 @@ def plot(g):
     if x0<=0<=x1: o.append(f'<line x1="{X(0):.1f}" y1="{P}" x2="{X(0):.1f}" y2="{H-P}" class="ax"/>')
     for hy,hl in g.get('h',[]):
         o.append(f'<line x1="{P}" y1="{Y(hy):.1f}" x2="{W-P}" y2="{Y(hy):.1f}" stroke="#c9c8c3" stroke-width="1.3" stroke-dasharray="5 4"/><text x="{W-P}" y="{Y(hy)-5:.1f}" text-anchor="end" fill="#c9c8c3">{hl}</text>')
-    o.append(f'<clipPath id="c{id(g)}"><rect x="{P}" y="{P}" width="{W-2*P}" height="{H-2*P}"/></clipPath>')
+    o.append(f'<clipPath id="{cid}"><rect x="{P}" y="{P}" width="{W-2*P}" height="{H-2*P}"/></clipPath>')
     leg=[]
     for i,(e,lab) in enumerate(g['f']):
         fn=eval('lambda x:'+e.replace('Math.',''),NS)
@@ -52,7 +53,7 @@ def plot(g):
             if y is None or y!=y or abs(y)>(y1-y0)*6: prev=None; continue
             if prev is not None and abs(y-prev)>(y1-y0)*1.5: prev=None
             d.append(('M' if prev is None else 'L')+f'{X(x):.1f},{Y(y):.1f}'); prev=y
-        o.append(f'<path d="{"".join(d)}" stroke="{COL[i]}"{" stroke-dasharray=\"7 6\"" if i in g.get("dash",[]) else ""} clip-path="url(#c{id(g)})"/>')
+        o.append(f'<path d="{"".join(d)}" stroke="{COL[i]}"{" stroke-dasharray=\"7 6\"" if i in g.get("dash",[]) else ""} clip-path="url(#{cid})"/>')
         leg.append(f'<span class="dot" style="--c:{COL[i]}">{html.escape(lab)}</span>')
     for px,py,pl in g.get('pts',[]):
         if not raw: px*=math.pi
@@ -122,15 +123,35 @@ for l in ALL:
     dup=len(fl)-len(seen)
     if miss or dup: print('CHECK',l['s'],'missing',miss,'dups',dup)
     old=l['ex']; keep=KEEP[l['s']]
-    for (s_,qi),ei in QREF.items():
-        if s_==l['s'] and ei not in keep:
-            l['qs'][qi]['w']=' '.join('$'+st[0]+'$' for st in old[ei]['s'] if not st[0].startswith('§'))
     l['ex']=[old[i] for i in keep]
     fl=[[t,keep.index(i)] if t=='e' else [t,i] for t,i in fl if t!='e' or i in keep]
     l['flow']=fl
 for l in ALL:
     if 'g' in l: l['gs']=[plot(g) for g in l['g']]; del l['g']
-for l in ALL: l['intro']=INTRO[l['s']]; l['qs']=[]
+for l in ALL: l['intro']=INTRO[l['s']]
+# Give every diagram an accessible name: the text of its caption
+def _label(h):
+    m_=re.search(r'<figcaption>(.*?)</figcaption>',h)
+    return re.sub(r'role="img"(?! aria-label)',f'role="img" aria-label="{m_.group(1)}"',h) if m_ and '<' not in m_.group(1) else h
+for l in ALL:
+    if 'dg' in l: l['dg']=[_label(h) for h in l['dg']]
+# Warn about any Arabic text that has no English translation (it would stay Arabic in English mode)
+def _texts(o,key=''):
+    if isinstance(o,str):
+        if key not in ('ar','dg') and AR.search(o): yield o
+    elif isinstance(o,dict):
+        for k,v in o.items():
+            if k not in ('gs','flow'): yield from _texts(v,k)
+    elif isinstance(o,list):
+        for v in o: yield from _texts(v,key)
+_missing=set()
+for l in ALL:
+    for x in _texts(l): 
+        if x not in ENGLISH: _missing.add((l['s'],x))
+    for d in l.get('dg',[]):
+        for x in re.findall(r'>([^<>]*[\u0600-\u06FF][^<>]*)<',d):
+            if x not in ENGLISH: _missing.add((l['s'],x))
+for s_,x in sorted(_missing): print('NO ENGLISH',s_,x[:80])
 data=json.dumps(ALL,ensure_ascii=False).replace('</','<\\/')
 en=json.dumps(ENGLISH,ensure_ascii=False).replace('</','<\\/')
 # The page (index.html), styles (Assets/CSS/Main.css) and app code (Assets/JS/App.js) are edited directly.

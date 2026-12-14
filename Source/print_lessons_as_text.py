@@ -1,7 +1,11 @@
-import sys,re,json
-s=open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'..','Assets','JS','LessonsData.js'),encoding='utf-8').read()
-i=s.find('const L=')
-# find data
+"""Print lessons as plain text, in the order they appear on the site, to proofread them.
+
+Usage: python3 Source/print_lessons_as_text.py            (every lesson)
+       python3 Source/print_lessons_as_text.py 12.1 12.2  (only these lessons)
+Run Source/build_site.py first so it reads the latest Assets/JS/LessonsData.js.
+"""
+import sys,re,json,os
+s=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','Assets','JS','LessonsData.js'),encoding='utf-8').read()
 m=re.search(r'const L=(\[.*?\]);\n',s,re.S)
 L=json.loads(m.group(1))
 want=sys.argv[1:]

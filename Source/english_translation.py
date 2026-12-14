@@ -14,8 +14,6 @@ ENGLISH={
     'If the angle rotates anticlockwise it is positive, and if it rotates clockwise it is negative.',
 'عندنا وحدتين لقياس الزاوية: الدرجات والراديان. الدورة الكاملة $= 360^\\circ$، فالدرجة الوحدة $= \\frac{1}{360}$ من الدورة. أما الراديان: لو رسمت زاوية رأسها في مركز الدائرة وقطعت قوس طوله يساوي نصف القطر، فهذي الزاوية قياسها $1$ راديان. يعني $1$ راديان يقطع قوس $= 1r$، و $2$ راديان يقطع $2r$، و $2\\pi$ راديان يقطع الدائرة كاملة $2\\pi r$ (اللي هي المحيط).':
     'There are two units for measuring an angle: degrees and radians. One full rotation $= 360^\\circ$, so one degree $= \\frac{1}{360}$ of a rotation. As for radians: if you draw an angle with its vertex at the center of a circle and it cuts an arc whose length equals the radius, that angle measures $1$ radian. So $1$ radian cuts an arc $= 1r$, $2$ radians cut $2r$, and $2\\pi$ radians cut the whole circle, $2\\pi r$ (the circumference).',
-'في هذا الدرس بعد: الوضع القياسي للزاوية، الزوايا الربعية، الزوايا المشتركة في الضلع النهائي (Coterminal)، طول القوس، والسرعة الخطية والزاوية.':
-    'Also in this lesson: standard position of an angle, quadrantal angles, coterminal angles, arc length, and linear and angular speed.',
 'اضرب في π/180':
     'Multiply by π/180',
 'اضرب في 180/π':
@@ -194,8 +192,6 @@ ENGLISH={
     'The quadrantal angles get their values from the points on the axes: at $0$ the point is $(1,0)$, at $\\frac\\pi2$ it is $(0,1)$, at $\\pi$ it is $(-1,0)$, and at $\\frac{3\\pi}{2}$ it is $(0,-1)$.',
 'مهم: إذا ما انذكرت وحدة الزاوية، فهي بالراديان.':
     'Important: if no unit is given for the angle, it is in radians.',
-'وفي هذا الدرس بعد: مجال كل دالة (وين تكون غير معرّفة)، والدوال الزوجية والفردية.':
-    'Also in this lesson: the domain of each function (where it is undefined), and even and odd functions.',
 'Find the reference number: طلّع العدد المرجعي $\\bar t$ (نفس فكرة الزاوية المرجعية في درس 5.3).':
     'Find the reference number $\\bar t$ (the same idea as the reference angle in lesson 5.3).',
 'Find the sign: حدد إشارة الدالة من الربع اللي فيه النقطة النهائية.':
