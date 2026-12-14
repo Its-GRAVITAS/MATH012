@@ -1,5 +1,5 @@
 import sys,re,json
-s=open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'..','index.html'),encoding='utf-8').read()
+s=open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'..','Assets','JS','LessonsData.js'),encoding='utf-8').read()
 i=s.find('const L=')
 # find data
 m=re.search(r'const L=(\[.*?\]);\n',s,re.S)

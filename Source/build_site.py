@@ -132,8 +132,10 @@ for l in ALL:
     if 'g' in l: l['gs']=[plot(g) for g in l['g']]; del l['g']
 for l in ALL: l['intro']=INTRO[l['s']]; l['qs']=[]
 data=json.dumps(ALL,ensure_ascii=False).replace('</','<\\/')
-tpl=open(os.path.join(SRC,'page_template.html'),encoding='utf-8').read()
-css=open(os.path.join(SRC,'page_style.css'),encoding='utf-8').read()
 en=json.dumps(ENGLISH,ensure_ascii=False).replace('</','<\\/')
-out=tpl.replace('/*__CSS__*/',css).replace('__DATA__',data).replace('__ENGLISH__',en)
-open(os.path.join(ROOT,'index.html'),'w',encoding='utf-8').write(out); print(len(out))
+# The page (index.html), styles (Assets/CSS/Main.css) and app code (Assets/JS/App.js) are edited directly.
+# This script only regenerates the two data files the page loads.
+JS=os.path.join(ROOT,'Assets','JS')
+open(os.path.join(JS,'LessonsData.js'),'w',encoding='utf-8').write('const L='+data+';\n')
+open(os.path.join(JS,'EnglishTranslations.js'),'w',encoding='utf-8').write('const EN='+en+';\n')
+print(len(data),len(en))
