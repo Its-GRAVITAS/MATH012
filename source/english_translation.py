@@ -197,9 +197,9 @@ ENGLISH={
 'وفي هذا الدرس بعد: مجال كل دالة (وين تكون غير معرّفة)، والدوال الزوجية والفردية.':
     'Also in this lesson: the domain of each function (where it is undefined), and even and odd functions.',
 'Find the reference number: طلّع العدد المرجعي $\\bar t$ (نفس فكرة الزاوية المرجعية في درس 5.3).':
-    'Find the reference number: find the reference number $\\bar t$ (the same idea as the reference angle in lesson 5.3).',
+    'Find the reference number $\\bar t$ (the same idea as the reference angle in lesson 5.3).',
 'Find the sign: حدد إشارة الدالة من الربع اللي فيه النقطة النهائية.':
-    'Find the sign: find the sign of the function from the quadrant of the terminal point.',
+    'Find the sign: get the sign of the function from the quadrant of the terminal point.',
 'Find the value: القيمة نفس قيمة الدالة عند $\\bar t$، بس مع الإشارة.':
     'Find the value: the value is the same as the value of the function at $\\bar t$, with the sign added.',
 'النقطة على دائرة الوحدة، فـ r = 1':
@@ -281,11 +281,11 @@ ENGLISH={
 '$\\tan x$ و $\\cot x$ دورتهم $\\pi$ مو $2\\pi$، وما لهم سعة لأن ما فيه قيمة عظمى ولا صغرى، ومداهم كل الأعداد. وفيهم خطوط تقارب رأسية (Vertical asymptotes) عند النقاط اللي الدالة فيها غير معرّفة.':
     '$\\tan x$ and $\\cot x$ have period $\\pi$, not $2\\pi$. They have no amplitude because there is no maximum or minimum value, and their range is all real numbers. They have vertical asymptotes at the points where the function is undefined.',
 '$\\tan$: التقارب عند $(2n+1)\\frac\\pi2$ والأصفار عند $n\\pi$. أما $\\cot$ بالعكس: التقارب عند $n\\pi$ والأصفار عند $(2n+1)\\frac\\pi2$. الثنتين فرديات.':
-    '$\\tan$: asymptotes at $(2n+1)\\frac\\pi2$ and zeros at $n\\pi$. $\\cot$ is the reverse: asymptotes at $n\\pi$ and zeros at $(2n+1)\\frac\\pi2$. Both are odd.',
+    '$\\tan$: asymptotes at $(2n+1)\\frac\\pi2$ and x-intercepts at $n\\pi$. $\\cot$ is the reverse: asymptotes at $n\\pi$ and x-intercepts at $(2n+1)\\frac\\pi2$. Both are odd.',
 '$\\sec x=\\frac1{\\cos x}$ و $\\csc x=\\frac1{\\sin x}$: دورتهم $2\\pi$، ما لهم أصفار، ومداهم $(-\\infty,-1]\\cup[1,\\infty)$. $\\sec$ زوجية و $\\csc$ فردية.':
-    '$\\sec x=\\frac1{\\cos x}$ and $\\csc x=\\frac1{\\sin x}$: their period is $2\\pi$, they have no zeros, and their range is $(-\\infty,-1]\\cup[1,\\infty)$. $\\sec$ is even and $\\csc$ is odd.',
+    '$\\sec x=\\frac1{\\cos x}$ and $\\csc x=\\frac1{\\sin x}$: their period is $2\\pi$, they have no x-intercepts, and their range is $(-\\infty,-1]\\cup[1,\\infty)$. $\\sec$ is even and $\\csc$ is odd.',
 'الحيلة لرسم $\\sec$ و $\\csc$: ارسم مقلوبها ($\\cos$ أو $\\sin$) خط متقطع كدليل، والتقارب يكون عند أصفار الدليل، وارسم أشكال U فوق الدليل لما يكون موجب وتحته لما يكون سالب.':
-    'The trick for drawing $\\sec$ and $\\csc$: draw their reciprocal ($\\cos$ or $\\sin$) as a dashed guide. The asymptotes are at the zeros of the guide, and you draw U shapes above the guide where it is positive and below it where it is negative.',
+    'The trick for drawing $\\sec$ and $\\csc$: draw their reciprocal ($\\cos$ or $\\sin$) as a dashed guide. The asymptotes are at the x-intercepts of the guide, and you draw U shapes above the guide where it is positive and below it where it is negative.',
 'ونفسه لـ csc':
     'The same for csc',
 'لـ $\\tan$: حل $-\\frac\\pi2<bx+c<\\frac\\pi2$. لـ $\\cot$: حل $0<bx+c<\\pi$. هذي حدود الدورة (خطوط التقارب).':
@@ -293,9 +293,9 @@ ENGLISH={
 'قسّم الدورة لأربع أجزاء واحسب: $\\tan$ يعطي (undefined, −1, 0, 1, undefined) و $\\cot$ يعطي (undefined, 1, 0, −1, undefined)، بعدين اضرب في $a$ وأضف $d$.':
     'Split the period into four parts and evaluate: $\\tan$ gives (undefined, −1, 0, 1, undefined) and $\\cot$ gives (undefined, 1, 0, −1, undefined), then multiply by $a$ and add $d$.',
 'لـ $\\sec$ و $\\csc$: Step 1 ارسم الدليل متقطع. Step 2 خطوط التقارب عند أصفار الدليل. Step 3 ارسم فروع U بين كل خطين تقارب.':
-    'For $\\sec$ and $\\csc$: Step 1 draw the dashed guide. Step 2 the asymptotes are at the zeros of the guide. Step 3 draw U branches between each pair of asymptotes.',
+    'For $\\sec$ and $\\csc$: Step 1 draw the dashed guide. Step 2 the vertical asymptotes are at the x-intercepts of the guide. Step 3 draw U branches between each pair of asymptotes.',
 'عشان تعد الأصفار أو خطوط التقارب في فترة: حل المعادلة العامة (مثلًا $bx+c=n\\pi$) وجرّب قيم $n$، أو حل المتباينة على $n$.':
-    'To count the zeros or asymptotes in an interval: solve the general equation (for example $bx+c=n\\pi$) and try values of $n$, or solve the inequality for $n$.',
+    'To count the x-intercepts or asymptotes in an interval: solve the general equation (for example $bx+c=n\\pi$) and try values of $n$, or solve the inequality for $n$.',
 'حدود الدورة = خطوط التقارب':
     'Ends of the period = the asymptotes',
 'قيم tan الأساسية':
@@ -313,7 +313,7 @@ ENGLISH={
 'نعوّض':
     'Substitute',
 'أصفار tan عند nπ':
-    'The zeros of tan are at nπ',
+    'The x-intercepts of tan are at nπ',
 'x لازم يكون داخل [−π, π]':
     'x must be inside [−π, π]',
 'n عدد صحيح':
@@ -431,7 +431,7 @@ ENGLISH={
 'هالقوانين تخليك تحسب دالة لمجموع أو فرق زاويتين، مثل $\\cos75^\\circ=\\cos(30^\\circ+45^\\circ)$. يعني أي زاوية تقدر تكتبها كمجموع أو فرق زوايا خاصة تقدر تحسبها بالضبط.':
     'These formulas let you find a function of the sum or difference of two angles, like $\\cos75^\\circ=\\cos(30^\\circ+45^\\circ)$. So any angle you can write as a sum or difference of special angles can be found exactly.',
 'الإثبات في الملف: ناخذ نقطتين على دائرة الوحدة، والمثلثين متطابقين لأنهم يحصرون نفس الزاوية، فالمسافتين متساوية. بقانون المسافة نوصل لـ $\\cos(B-A)=\\cos B\\cos A+\\sin B\\sin A$، وبتبديل $A$ بـ $-A$ يطلع قانون الجمع. وقانون $\\sin$ نطلعه من الـ cofunction: $\\sin(A+B)=\\cos(90^\\circ-(A+B))$.':
-    'The proof in the notes: take two points on the unit circle; the two triangles are congruent because they enclose the same angle, so the two distances are equal. Using the distance formula we reach $\\cos(B-A)=\\cos B\\cos A+\\sin B\\sin A$, and replacing $A$ with $-A$ gives the addition formula. The $\\sin$ formula comes from the cofunction identity: $\\sin(A+B)=\\cos(90^\\circ-(A+B))$.',
+    'The proof in the notes: take two points on the unit circle; the two triangles are identical because they enclose the same angle, so the two distances are equal. Using the distance formula we reach $\\cos(B-A)=\\cos B\\cos A+\\sin B\\sin A$, and replacing $A$ with $-A$ gives the addition formula. The $\\sin$ formula comes from the cofunction identity: $\\sin(A+B)=\\cos(90^\\circ-(A+B))$.',
 'وآخر الدرس فيه قانون التحويل (Reduction formula): أي $a\\sin x+b\\cos x$ تقدر تكتبه كدالة sin وحدة $k\\sin(x+\\alpha)$. هذا يفيد في الرسم وإيجاد المدى والإزاحة وحل المعادلات.':
     'The end of the lesson has the reduction formula: any $a\\sin x+b\\cos x$ can be written as a single sine function $k\\sin(x+\\alpha)$. This helps with graphing, finding the range and the shift, and solving equations.',
 'الإشارة تنعكس':
@@ -475,13 +475,13 @@ ENGLISH={
 '$\\sin$: نفس الإشارة وترتيب (sin cos + cos sin). $\\cos$: إشارة معكوسة وترتيب (cos cos ∓ sin sin).':
     '$\\sin$: same sign, order (sin cos + cos sin). $\\cos$: opposite sign, order (cos cos ∓ sin sin).',
 'إثبات قانون cos(B−A) من الملف: مثلثين متطابقين على دائرة الوحدة':
-    'Proof of the cos(B−A) formula from the notes: two congruent triangles on the unit circle',
+    'Proof of the cos(B−A) formula from the notes: two identical triangles on the unit circle',
 'نفس الزاوية ← نفس طول الوتر (البرتقالي) ← cos(B−A) = cos B cos A + sin B sin A':
     'Same angle → same chord length (orange) → cos(B−A) = cos B cos A + sin B sin A',
 
 # ---- Lesson 7.3 ----
 'ضعف الزاوية يعني $2A$، ونصف الزاوية يعني $\\frac A2$. لو تعرف دوال الزاوية $A$ تقدر تحسب دوال ضعفها أو نصفها بقوانين، وهي تطلع مباشرة من قوانين الجمع لما نخلي الزاويتين نفس الشي. في هذا الدرس بنتعلم قوانين ضعف الزاوية لـ $\\sin$ و $\\cos$ و $\\tan$، وقوانين نصف الزاوية (واللي إشارتها تعتمد على الربع)، وقوانين تخفيض القوى اللي تحوّل $\\sin^2$ و $\\cos^2$ لقوة أولى، ونستخدمها كلها في الحساب والتبسيط والإثبات.':
-    'Double angle means $2A$, and half angle means $\\frac A2$. If you know the functions of $A$, you can find the functions of its double or half with formulas, and they come straight from the addition formulas when we make the two angles the same. In this lesson we learn the double-angle formulas for $\\sin$, $\\cos$ and $\\tan$, the half-angle formulas (whose sign depends on the quadrant), and the power-reducing formulas that turn $\\sin^2$ and $\\cos^2$ into first powers, and we use them all to evaluate, simplify and prove.',
+    'Double angle means $2A$, and half angle means $\\frac A2$. If you know the functions of $A$, you can find the functions of its double or half with formulas, and they come straight from the addition formulas when we make the two angles the same. In this lesson we learn the double-angle formulas for $\\sin$, $\\cos$ and $\\tan$, the half-angle formulas (whose sign depends on the quadrant), and the formulas for lowering powers that turn $\\sin^2$ and $\\cos^2$ into first powers, and we use them all to evaluate, simplify and prove.',
 'قوانين ضعف الزاوية تطلع مباشرة من قوانين الجمع لما تحط $B=A$: مثلًا $\\sin2A=\\sin(A+A)=2\\sin A\\cos A$. و $\\cos2A$ لها ثلاث صيغ، تختار اللي تناسب سؤالك.':
     'The double-angle formulas come straight from the addition formulas when you set $B=A$: for example $\\sin2A=\\sin(A+A)=2\\sin A\\cos A$. And $\\cos2A$ has three forms; choose the one that fits your question.',
 'قوانين نصف الزاوية تطلع من صيغ $\\cos2x$: لما تحل $\\cos2x=2\\cos^2x-1$ لـ $\\cos x$ وتبدل $x$ بـ $\\frac A2$. الإشارة $\\pm$ تحددها من ربع الزاوية $\\frac A2$ (مو ربع $A$).':
@@ -563,7 +563,7 @@ ENGLISH={
 
 # ---- Lesson 9.1–9.2 ----
 'المتجه كمية لها مقدار واتجاه، مثل السرعة أو القوة، ونرسمه سهم: طوله هو المقدار، واتجاهه هو الاتجاه. نكتبه بمركباته الأفقية والرأسية $\\langle a,b\\rangle$. في الدرس بنتعلم نحسب طول المتجه وزاوية اتجاهه، ونطلّع مركباته لو عرفنا طوله واتجاهه، ونجمع ونطرح ونضرب في عدد، ونسوي متجه وحدة. بعدها نتعرف على الضرب النقطي (Dot product)، اللي يعطيك عدد، ونستخدمه نحسب الزاوية بين متجهين ونعرف إذا كانوا متعامدين.':
-    'A vector is a quantity with a magnitude and a direction, like velocity or force, and we draw it as an arrow: its length is the magnitude and its direction is the direction. We write it with its horizontal and vertical components $\\langle a,b\\rangle$. In this lesson we learn to find the length of a vector and its direction angle, find its components if we know its length and direction, add, subtract and multiply by a number, and make a unit vector. Then we meet the dot product, which gives you a number, and use it to find the angle between two vectors and check whether they are perpendicular.',
+    'A vector is a quantity with a magnitude and a direction, like velocity or force, and we draw it as an arrow: its length is the magnitude and its direction is the direction. We write it with its horizontal and vertical components $\\langle a,b\\rangle$. In this lesson we learn to find the length of a vector and its direction angle, find its components if we know its length and direction, add, subtract and multiply by a number, and make a unit vector. Then we meet the dot product, which gives you a number, and use it to find the angle between two vectors and check whether they are perpendicular (orthogonal).',
 'فيه كميات لها مقدار بس (مثل $45$ lb أو $60$ mph) نسميها كميات قياسية (Scalars)، وفيه كميات لها مقدار واتجاه نسميها متجهات (Vectors).':
     'Some quantities have only a magnitude (like $45$ lb or $60$ mph); we call them scalars. Others have a magnitude and a direction; we call them vectors.',
 'المتجه نرسمه سهم: له نقطة بداية (Initial point) ونقطة نهاية (End point). طول السهم = المقدار (Magnitude) ونكتبه $|\\vec{OP}|$، والزاوية عكس عقارب الساعة من الخط الأفقي للمتجه = الاتجاه (Direction angle). ولما نسمي المتجه بحرفين، الأول البداية والثاني النهاية.':
@@ -571,7 +571,7 @@ ENGLISH={
 'المتجهين متساويين إذا لهم نفس الاتجاه ونفس المقدار (حتى لو مكانهم مختلف). وجمع المتجهات هندسيًا بطريقتين: المثلث (Triangle) ومتوازي الأضلاع (Parallelogram)، والجمع تبديلي. و $-\\vec v$ له نفس المقدار بس عكس الاتجاه.':
     'Two vectors are equal if they have the same direction and the same magnitude (even if they are in different places). Vectors are added geometrically in two ways: the triangle method and the parallelogram method, and addition is commutative. $-\\vec v$ has the same magnitude but the opposite direction.',
 'جبريًا: المتجه اللي يبدأ من الأصل اسمه Position vector ونكتبه $\\langle a,b\\rangle$، حيث $a$ المركبة الأفقية و $b$ المركبة الرأسية. والضرب النقطي (Dot product) بين متجهين يعطيك عدد (scalar) مو متجه، ومنه نطلع الزاوية بينهم ونعرف إذا متعامدين.':
-    'Algebraically: a vector that starts at the origin is called a position vector and is written $\\langle a,b\\rangle$, where $a$ is the horizontal component and $b$ is the vertical component. The dot product of two vectors gives you a number (a scalar), not a vector, and from it we find the angle between them and check whether they are perpendicular.',
+    'Algebraically: a vector that starts at the origin is called a position vector and is written $\\langle a,b\\rangle$, where $a$ is the horizontal component and $b$ is the vertical component. The dot product of two vectors gives you a number (a scalar), not a vector, and from it we find the angle between them and check whether they are perpendicular (orthogonal).',
 'انتبه للربع':
     'Watch the quadrant',
 'إذا عندك مقدار واتجاه: المركبات $a=|\\vec u|\\cos\\theta$ و $b=|\\vec u|\\sin\\theta$.':
@@ -691,7 +691,7 @@ ENGLISH={
 'وشكل الدرج يكشف لك: صف $0=c$ يعني ما فيه حل، كل متغير قائد يعني حل واحد، ومتغير مو قائد يعني حلول لا نهائية.':
     'Row-echelon form tells you: a row $0=c$ means no solution, every variable being a leading variable means one solution, and a variable that is not leading means infinitely many solutions.',
 'Augmented matrix: اكتب المصفوفة الموسعة للنظام.':
-    'Augmented matrix: write the augmented matrix of the system.',
+    'Augmented matrix: write the system as an augmented matrix.',
 'Row-echelon form: استخدم عمليات الصفوف: أول عنصر غير صفري في كل صف يصير $1$ (leading entry)، وكل leading entry على يمين اللي فوقه، والصفوف الصفرية تحت.':
     'Row-echelon form: use row operations so that the first nonzero entry in each row becomes $1$ (the leading entry), each leading entry is to the right of the one above it, and zero rows are at the bottom.',
 'Back-substitution: رجّع الصفوف معادلات وحل من تحت لفوق.':
@@ -807,7 +807,7 @@ ENGLISH={
 'للـ $3\\times3$ فيه طريقة الأقطار: ننسخ أول عمودين جنب المصفوفة، ونجمع ضرب الأقطار النازلة ونطرح ضرب الأقطار الطالعة. بس انتبه: هذي الطريقة للـ $3\\times3$ بس.':
     'For $3\\times3$ there is the diagonal method: copy the first two columns next to the matrix, add the products of the downward diagonals and subtract the products of the upward diagonals. Careful: this method works for $3\\times3$ only.',
 'الطريقة العامة: المحيدد (Minor) $M_{ij}$ هو محدد اللي يبقى لما نشطب الصف $i$ والعمود $j$. والعامل المرافق (Cofactor) $A_{ij}=(-1)^{i+j}M_{ij}$، يعني نفس المحيدد بس بإشارة حسب مكانه.':
-    'The general method: the minor $M_{ij}$ is the determinant of what is left when we cross out row $i$ and column $j$. The cofactor $A_{ij}=(-1)^{i+j}M_{ij}$, which is the same as the minor but with a sign based on its position.',
+    'The general method: the minor $M_{ij}$ is the determinant of what is left after deleting row $i$ and column $j$. The cofactor $A_{ij}=(-1)^{i+j}M_{ij}$, which is the same as the minor but with a sign based on its position.',
 'ونحسب المحدد بالفك (Expansion): نختار أي صف أو عمود (الأفضل اللي فيه أصفار أكثر)، ونضرب كل عنصر في العامل المرافق حقه ونجمع. أي صف أو عمود تختاره يعطيك نفس الجواب.':
     'We find the determinant by expansion: choose any row or column (best the one with the most zeros), multiply each entry by its cofactor and add. Any row or column you choose gives the same answer.',
 'وبعدها قواعد المحددات: متى يكون المحدد صفر، ووش يصير له لما نبدل صفوف أو نضرب صف في عدد أو نضيف مضاعف صف لصف ثاني.':
@@ -815,15 +815,15 @@ ENGLISH={
 'اختر صف أو عمود فيه أصفار أكثر (عشان تختصر الحساب).':
     'Choose a row or column with the most zeros (to shorten the work).',
 'لكل عنصر: احسب المحيدد $M_{ij}$ (اشطب صفه وعموده) وحط الإشارة من نمط $+\\,-\\,+$.':
-    'For each entry: find the minor $M_{ij}$ (cross out its row and column) and add the sign from the $+\\,-\\,+$ pattern.',
+    'For each entry: find the minor $M_{ij}$ (delete its row and column) and add the sign from the $+\\,-\\,+$ pattern.',
 'اضرب كل عنصر في العامل المرافق حقه واجمع. العنصر الصفر ما يحتاج تحسب له شي.':
     'Multiply each entry by its cofactor and add. A zero entry needs no work.',
 'نشطب الصف 1 والعمود 1، والإشارة + لأن 1 + 1 زوجي':
-    'Cross out row 1 and column 1; the sign is + because 1 + 1 is even',
+    'Delete row 1 and column 1; the sign is + because 1 + 1 is even',
 'نشطب الصف 2 والعمود 1، والإشارة − لأن 2 + 1 فردي':
-    'Cross out row 2 and column 1; the sign is − because 2 + 1 is odd',
+    'Delete row 2 and column 1; the sign is − because 2 + 1 is odd',
 'نشطب الصف 3 والعمود 3، والإشارة +':
-    'Cross out row 3 and column 3; the sign is +',
+    'Delete row 3 and column 3; the sign is +',
 'نفك على العمود 1 لأن فيه صفر، والإشارات + − +':
     'Expand along column 1 because it has a zero; the signs are + − +',
 'نحسب كل محدد 2×2':
@@ -847,7 +847,7 @@ ENGLISH={
 'لا تنسى إشارة المكان.':
     'Do not forget the position sign.',
 'المحيدد $M_{ij}$ مجرد محدد بعد الشطب. والعامل المرافق نفسه بس مضروب في $(-1)^{i+j}$، فيتغير إشارته لما يكون $i+j$ فردي.':
-    'The minor $M_{ij}$ is just a determinant after crossing out. The cofactor is the same but multiplied by $(-1)^{i+j}$, so its sign changes when $i+j$ is odd.',
+    'The minor $M_{ij}$ is just the determinant after deleting a row and a column. The cofactor is the same but multiplied by $(-1)^{i+j}$, so its sign changes when $i+j$ is odd.',
 'طريقة الأقطار للـ \u20663×3\u2069: انسخ أول عمودين، الأقطار النازلة \u2066(+)\u2069 والطالعة \u2066(−)\u2069':
     'The diagonal method for 3×3: copy the first two columns; downward diagonals (+) and upward diagonals (−)',
 'إشارة العامل المرافق حسب المكان: \u2066(−1)^(i+j)\u2069':
