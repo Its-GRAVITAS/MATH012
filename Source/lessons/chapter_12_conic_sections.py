@@ -11,7 +11,7 @@ ov=[
 key=[
   [
     r"Derivation",
-    r"\sqrt{(x-0)^2+(y-p)^2}=\sqrt{(x-x)^2+(y+p)^2}\Rightarrow x^2=4py",
+    r"\begin{gathered}\sqrt{(x-0)^2+(y-p)^2}\\=\sqrt{(x-x)^2+(y+p)^2}\\\Rightarrow x^2=4py\end{gathered}",
     r"",
   ],
   [r"Focus inside", r"\text{the focus is located inside the parabola}", r""],

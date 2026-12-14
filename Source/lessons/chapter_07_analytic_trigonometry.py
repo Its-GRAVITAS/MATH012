@@ -353,7 +353,7 @@ key=[
   [r"cos A/2", r"\cos\frac A2=\pm\sqrt{\frac{1+\cos A}{2}}", r""],
   [
     r"tan A/2",
-    r"\tan\frac A2=\frac{\sin A}{1+\cos A}=\frac{1-\cos A}{\sin A}=\pm\sqrt{\frac{1-\cos A}{1+\cos A}}",
+    r"\begin{aligned}\tan\frac A2&=\frac{\sin A}{1+\cos A}=\frac{1-\cos A}{\sin A}\\&=\pm\sqrt{\frac{1-\cos A}{1+\cos A}}\end{aligned}",
     r"",
   ],
   [
@@ -672,7 +672,7 @@ ex=[
 ],
 mist=[
   [
-    r"\text{square both sides and keep every answer}",
+    r"\text{keep all answers after squaring}",
     r"\text{substitute each answer back to check}",
     r"التربيع ممكن يدخل حلول غلط، فلازم تعوّض كل حل في المعادلة الأصلية.",
   ],

@@ -13,7 +13,8 @@ function save(){try{localStorage.setItem("math012marks",JSON.stringify([...marks
 const $=id=>document.getElementById(id);
 const esc=s=>String(tr(s)).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 const m=s=>"\\("+esc(s)+"\\)";           // pure latex
-const D=s=>"\\["+esc(s.includes(",\\ ")?"\\begin{gathered}"+s.split(",\\ ").join("\\\\")+"\\end{gathered}":s)+"\\]";
+// A key formula made of several parts (separated by ",\ " or ",\quad" or ";\quad") shows one part per line, so it fits on a phone
+const D=s=>{const parts=s.split(/[,;]\\(?:quad|\s)\s*/);return "\\["+esc(parts.length>1?"\\begin{gathered}"+parts.join("\\\\")+"\\end{gathered}":s)+"\\]"};
 const t=s=>esc(s);                        // text with $..$
 const LA=()=>LANG==="ar"?' lang="ar"':""; // Arabic text is marked as Arabic for screen readers
 const BM='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
@@ -21,8 +22,31 @@ const BM='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d=
 // Render the math with KaTeX. If KaTeX never loads, stop trying after about 6 seconds and keep the plain text.
 function render(el,tries=0){
   if(!window.renderMathInElement){if(tries<50)setTimeout(()=>render(el,tries+1),120);return}
+  fit(el);
   renderMathInElement(el,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false},{left:"$",right:"$",display:false}],throwOnError:false,ignoredTags:["script","noscript","style","textarea","pre","option"]});
+  markScroll(el);
 }
+// On a small screen a diagram shrinks, so its labels would be tiny: keep them at least 10px tall (at most 1.6× their size)
+function fit(root){
+  root.querySelectorAll("svg.dg,svg.plot").forEach(svg=>{
+    const vb=svg.viewBox.baseVal,w=svg.getBoundingClientRect().width;if(!vb||!vb.width||!w)return;
+    const k=w/vb.width;
+    svg.querySelectorAll("text").forEach(tx=>{
+      if(!tx.dataset.fs)tx.dataset.fs=parseFloat(getComputedStyle(tx).fontSize)||12;
+      const base=+tx.dataset.fs,need=Math.min(Math.max(base,10/k),base*1.6);
+      tx.style.fontSize=need>base+0.1?need+"px":"";
+      // a bigger label must still fit inside the drawing, or it gets cut at the edge
+      if(tx.style.fontSize){try{const b=tx.getBBox(),over=Math.max(vb.x-b.x,b.x+b.width-(vb.x+vb.width),0);
+        if(over>0){const f=Math.max(base,need*(1-over/b.width));tx.style.fontSize=f>base+0.1?f+"px":""}}catch(e){}}
+    });
+  });
+}
+// Anything that is wider than the screen (the values table, a long matrix) scrolls sideways: show that it does
+function markScroll(root){
+  root.querySelectorAll(".tw,.ws .eq,.fs .fm,.mi>div,.tf").forEach(e=>e.classList.toggle("scrolls",e.scrollWidth>e.clientWidth+2));
+}
+document.addEventListener("scroll",e=>{const x=e.target;if(x.classList&&x.classList.contains("scrolls"))x.classList.toggle("end",x.scrollLeft+x.clientWidth>=x.scrollWidth-2)},true);
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>document.querySelectorAll(".les[open]").forEach(d=>{fit(d);markScroll(d)}),150)});
 function seg(id,items,key){
   const el=$(id);el.innerHTML=items.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${String(st[key])===String(v)}">${l}</button>`).join("");
   el.onclick=e=>{const b=e.target.closest("button");if(!b)return;st[key]=b.dataset.v;[...el.children].forEach(x=>x.setAttribute("aria-pressed",x===b));draw()};
@@ -33,7 +57,7 @@ const TABLE=[["\\theta","\\sin","\\cos","\\tan","\\csc","\\sec","\\cot"],
 ["45^\\circ=\\frac\\pi4","\\frac{\\sqrt2}2","\\frac{\\sqrt2}2","1","\\sqrt2","\\sqrt2","1"],
 ["60^\\circ=\\frac\\pi3","\\frac{\\sqrt3}2","\\frac12","\\sqrt3","\\frac{2\\sqrt3}3","2","\\frac{\\sqrt3}3"],
 ["90^\\circ=\\frac\\pi2","1","0","-","1","-","0"]];
-function table(){return `<div class="tw"><table class="vt"><tr>${TABLE[0].map(x=>`<th>${m(x)}</th>`).join("")}</tr>${TABLE.slice(1).map(r=>`<tr>${r.map(x=>`<td>${x==="-"?'<span class="und">undefined</span>':m(x)}</td>`).join("")}</tr>`).join("")}</table></div>`}
+function table(){return `<p class="swipe">Swipe the table sideways to see every column →</p><div class="tw"><table class="vt"><tr>${TABLE[0].map(x=>`<th>${m(x)}</th>`).join("")}</tr>${TABLE.slice(1).map(r=>`<tr>${r.map(x=>`<td>${x==="-"?'<span class="und">undefined</span>':m(x)}</td>`).join("")}</tr>`).join("")}</table></div>`}
 function lesson(l){
   const R={
     o:i=>`<p class="cn ar"${LA()}>${t(l.ov[i])}</p>`,

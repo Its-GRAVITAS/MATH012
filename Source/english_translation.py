@@ -1068,8 +1068,8 @@ ENGLISH={
     'The constant is added 6 times.',
 'القانون المباشر يعطيك أي حد على طول (مثل $a_{100}$). التعاودي لازم تحسب الحدود اللي قبله واحد واحد.':
     'The direct formula gives you any term right away (like $a_{100}$). With a recursive one you must find the terms before it one by one.',
-'رمز المجموع Σ: نعوّض \u2066k = 1, 2, …, n\u2069 في العبارة ونجمع \u2066(\u2069مثال الملف)':
-    'Sigma notation Σ: substitute k = 1, 2, …, n into the expression and add (example from the notes)',
+'رمز المجموع Σ: نعوّض \u2066k = 1, 2, …, n\u2069 في العبارة ونجمع، وهذا مثال الملف':
+    'Sigma notation Σ: substitute k = 1, 2, …, n into the expression and add. This is the example from the notes',
 
 # ---- Lesson 13.2 ----
 'المتتابعة الحسابية نوع خاص من المتتابعات: تبدأ برقم وتضيف له نفس العدد كل مرة، مثل $13,7,1,-5,\\dots$ اللي ننقص فيها $6$ كل مرة. الرقم الأول اسمه الحد الأول $a$، والعدد اللي نضيفه اسمه الفرق المشترك $d$. في الدرس بنتعلم قانون الحد النوني اللي يعطيك أي حد بدون ما تعد الحدود كلها، ونطلّع المتتابعة لو أعطونا حدين منها، وبعدها قانون مجموع أول $n$ حدود (فكرة Gauss)، ونستخدمه نحسب مجاميع ونطلّع عدد الحدود.':

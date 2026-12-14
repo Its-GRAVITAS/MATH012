@@ -95,11 +95,11 @@ D['11.3']=[texfig('طريقة إيجاد المعكوس: نحوّل اليسار
  r"\left[\,A\;\middle|\;I_n\,\right]\ \xrightarrow{\ \text{row operations}\ }\ \left[\,I_n\;\middle|\;A^{-1}\,\right]")]
 D['11.4']=[texfig('طريقة الأقطار للـ 3×3: انسخ أول عمودين، الأقطار النازلة (+) والطالعة (−)',
  r"\begin{matrix}a&m&u&\color{#8b9097}{a}&\color{#8b9097}{m}\\b&n&v&\color{#8b9097}{b}&\color{#8b9097}{n}\\c&r&w&\color{#8b9097}{c}&\color{#8b9097}{r}\end{matrix}",
- r"\color{#7ee0a8}{+anw+mvc+ubr}\ \color{#ff8fb1}{-unc-avr-mbw}"),
+ r"\color{#7ee0a8}{+anw+mvc+ubr}",r"\color{#ff8fb1}{-unc-avr-mbw}"),
  texfig('إشارة العامل المرافق حسب المكان: (−1)^(i+j)',r"\begin{bmatrix}+&-&+\\-&+&-\\+&-&+\end{bmatrix}\qquad\begin{bmatrix}+&-&+&-\\-&+&-&+\\+&-&+&-\\-&+&-&+\end{bmatrix}")]
 # ----- sequences
-D['13.1']=[texfig('رمز المجموع Σ: نعوّض k = 1, 2, …, n في العبارة ونجمع (مثال الملف)',
- r"\sum_{k=1}^{n}a_k=a_1+a_2+\cdots+a_n",r"\sum_{k=1}^{5}k^2=1^2+2^2+3^2+4^2+5^2,\quad\sum_{i=1}^{6}2=2(6)")]
+D['13.1']=[texfig('رمز المجموع Σ: نعوّض k = 1, 2, …, n في العبارة ونجمع، وهذا مثال الملف',
+ r"\sum_{k=1}^{n}a_k=a_1+a_2+\cdots+a_n",r"\sum_{k=1}^{5}k^2=1^2+2^2+3^2+4^2+5^2",r"\sum_{i=1}^{6}2=2(6)")]
 D['13.2']=[texfig('فكرة Gauss: نكتب المجموع مرة عادي ومرة بالعكس ونجمع',
  r"\begin{array}{rcl}S&=&1+2+\cdots+100\\S&=&100+99+\cdots+1\\\hline2S&=&\underbrace{101+101+\cdots+101}_{100}\end{array}",r"S=\frac{100(101)}2=5050")]
 def f133():

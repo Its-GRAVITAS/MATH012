@@ -37,7 +37,7 @@ extra=[
   ],
   [
     r"Quadrantal angles",
-    r"0^\circ, 90^\circ, 180^\circ, 270^\circ, 360^\circ, -90^\circ, \dots",
+    r"0^\circ,\ 90^\circ,\ 180^\circ,\ 270^\circ,\ 360^\circ,\ -90^\circ,\ \dots",
   ],
 ],
 steps=[

@@ -172,7 +172,9 @@ def f9c():
 D['9.1–9.2']=[f9a(),f9b(),f9c()]
 def texfig(cap,*ts): return f'<figure class="pl"><figcaption>{html.escape(cap)}</figcaption>'+''.join(f'<div class="tf">\\[{html.escape(t)}\\]</div>' for t in ts)+'</figure>'
 D['11.1']=[texfig('شكل الدرج (Row-echelon form): أول عنصر غير صفري في كل صف = 1 (leading 1)، وتحته أصفار، وكل leading 1 يمين اللي فوقه',
- r"\left[\begin{array}{ccc|c}\color{#ff6a3d}{1}&*&*&*\\0&\color{#ff6a3d}{1}&*&*\\0&0&\color{#ff6a3d}{1}&*\end{array}\right]\qquad\text{Gauss-Jordan: }\left[\begin{array}{ccc|c}\color{#ff6a3d}{1}&0&0&*\\0&\color{#ff6a3d}{1}&0&*\\0&0&\color{#ff6a3d}{1}&*\end{array}\right]")]
+ r"\left[\begin{array}{ccc|c}\color{#ff6a3d}{1}&*&*&*\\0&\color{#ff6a3d}{1}&*&*\\0&0&\color{#ff6a3d}{1}&*\end{array}\right]",
+ r"\text{Gauss-Jordan: }\left[\begin{array}{ccc|c}\color{#ff6a3d}{1}&0&0&*\\0&\color{#ff6a3d}{1}&0&*\\0&0&\color{#ff6a3d}{1}&*\end{array}\right]")]
 D['11.2']=[texfig('مثال الملف: c₄₃ في C = BA = الصف 4 من B ضرب العمود 3 من A',
- r"\underset{4\times3}{B}=\begin{bmatrix}-1&0&-2\\-3&4&-5\\-6&7&-8\\\color{#ff6a3d}{-9}&\color{#ff6a3d}{10}&\color{#ff6a3d}{-11}\end{bmatrix}\quad\underset{3\times4}{A}=\begin{bmatrix}0&1&\color{#6fb3ff}{2}&3\\4&5&\color{#6fb3ff}{6}&7\\8&7&\color{#6fb3ff}{10}&11\end{bmatrix}",
- r"c_{43}=(\color{#ff6a3d}{-9})(\color{#6fb3ff}{2})+(\color{#ff6a3d}{10})(\color{#6fb3ff}{6})+(\color{#ff6a3d}{-11})(\color{#6fb3ff}{10})=-18+60-110=-68")]
+ r"\underset{4\times3}{B}=\begin{bmatrix}-1&0&-2\\-3&4&-5\\-6&7&-8\\\color{#ff6a3d}{-9}&\color{#ff6a3d}{10}&\color{#ff6a3d}{-11}\end{bmatrix}",
+ r"\underset{3\times4}{A}=\begin{bmatrix}0&1&\color{#6fb3ff}{2}&3\\4&5&\color{#6fb3ff}{6}&7\\8&7&\color{#6fb3ff}{10}&11\end{bmatrix}",
+ r"\begin{aligned}c_{43}&=(\color{#ff6a3d}{-9})(\color{#6fb3ff}{2})+(\color{#ff6a3d}{10})(\color{#6fb3ff}{6})\\&\quad+(\color{#ff6a3d}{-11})(\color{#6fb3ff}{10})\\&=-18+60-110=-68\end{aligned}")]

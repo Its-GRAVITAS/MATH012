@@ -30,7 +30,7 @@ ex=[
     ],
     [r"x=1+2(2)=5", r""],
     [
-      r"-4x+8y=-4\ \text{(×−4)}\ +\ 4x-3y=14\Rightarrow5y=10\Rightarrow y=2",
+      r"-4x+8y=-4\ (\times(-4))\ +\ 4x-3y=14\Rightarrow5y=10\Rightarrow y=2",
       r"حذف",
     ],
     [r"x-2(2)=1\Rightarrow x=5", r""],
@@ -139,7 +139,7 @@ ex=[
     ],
     [r"(x^2-3)(x^2-12)=0\Rightarrow x=\pm\sqrt3,\ \pm2\sqrt3", r""],
     [
-      r"y=\tfrac6x:\ (\sqrt3,2\sqrt3),(-\sqrt3,-2\sqrt3),(2\sqrt3,\sqrt3),(-2\sqrt3,-\sqrt3)",
+      r"y=\tfrac6x:\ \begin{gathered}(\sqrt3,2\sqrt3),(-\sqrt3,-2\sqrt3),\\(2\sqrt3,\sqrt3),(-2\sqrt3,-\sqrt3)\end{gathered}",
       r"",
     ],
   ]),

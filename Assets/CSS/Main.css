@@ -180,3 +180,9 @@ body.lng-en .tip b{text-align:left}
 .und{color:var(--mute)}
 .c5{--c:#ff6a3d}.c6{--c:#f2b84b}.c7{--c:#6fb3ff}.c9{--c:#7ee0a8}.c10{--c:#c79bff}.c11{--c:#ff8fb1}.c12{--c:#5fd4d0}.c13{--c:#e8e07a}
 .mix i{background:var(--c)}
+/* Wide content that scrolls sideways fades at the right edge until you reach the end */
+.scrolls:not(.end){-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}
+.swipe{display:none;margin:0 0 6px;font-size:13px;color:var(--mute)}
+.swipe:has(+ .tw.scrolls){display:block}
+.credit a{min-height:44px;padding:0 4px}
+@media(max-width:560px){.pl{padding:10px 8px}}
