@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH012 study</title>
+<meta name="claude:search" content="Study site for the Math 012 course (trigonometry, vectors, systems of equations, matrices and determinants, conic sections, and sequences), built only from the lecture notes 5.1 to 13.3. Each lesson opens as an accordion with an Arabic (Saudi dialect) explanation, key formulas, steps, worked examples from the lectures, common mistakes and graphs. Dark near-black page with an orange accent, bookmarks, chapter filter and search.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/*__CSS__*/
+.katex{direction:ltr;unicode-bidi:isolate;font-size:1.08em;position:relative}
+.katex-display{margin:.3em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.fr{grid-template-columns:190px minmax(0,1.3fr) minmax(0,1fr)}
+.fr code{overflow-x:auto;overflow-y:hidden}
+.fr i{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;direction:rtl;text-align:right}
+.wx{display:grid;gap:10px}
+.we{background:var(--panel);border-radius:10px;padding:14px 16px}
+.wq{margin:0 0 8px;font-weight:600;font-size:16px;line-height:1.6}
+.wq em{font-style:normal;color:var(--acc);font-size:13px;margin-right:8px}
+.ws{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:4px 16px;padding:6px 0;border-top:1px solid var(--line);align-items:center}
+.ws>div:first-child{overflow-x:auto;overflow-y:hidden}
+.ws .ar{color:var(--soft);font-size:15px}
+.wa{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);color:#9fd8a5;overflow-x:auto}
+.wa b{font-size:13px;color:var(--mute);font-weight:600;margin-right:8px}
+.mi>div{overflow-x:auto;overflow-y:hidden}
+.mi .w{color:#d08a8a}.mi .w .katex{text-decoration:line-through;text-decoration-color:#d08a8a99}
+.mi .r{color:#9fd8a5}
+.vt{width:100%;border-collapse:collapse;font-size:15px;background:var(--panel);border-radius:10px;overflow:hidden}
+.vt th,.vt td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--line)}
+.vt th{color:var(--mute);font-weight:600}.vt td:first-child{color:var(--acc)}
+.tw{overflow-x:auto}
+.pls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:10px}
+.pl{margin:0;background:var(--panel);border-radius:10px;padding:12px 14px}
+.pl figcaption{font-size:14px;color:var(--soft);font-weight:600;margin-bottom:6px;unicode-bidi:plaintext;text-align:start;font-family:"IBM Plex Sans Arabic",Inter,sans-serif}
+.plot{width:100%;height:auto;display:block}
+.plot text{fill:var(--mute);font:11px Inter,sans-serif}
+.plot .gl{stroke:#24272c;stroke-width:1}.plot .ax{stroke:#5b6068;stroke-width:1.3}
+.plot path{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.goq{justify-self:start;background:transparent;border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 14px;color:var(--soft);font-size:14px}
+.goq:hover{border-color:var(--hover);color:var(--ink)}
+.fc .tr{font-size:17px;margin:12px 0 8px;overflow-x:auto;overflow-y:hidden;color:var(--acc)}
+.fc .en{font-size:20px}
+.fc .exar{margin-top:auto}
+body.hf .fc:not(.open) .tr{filter:blur(8px);opacity:.45;user-select:none;-webkit-user-select:none}
+body.hf .fc{cursor:pointer;border-color:var(--card)}
+.qc .qq{margin:0 0 14px;font-size:16.5px;line-height:1.7;font-weight:500}
+.ops{display:grid;gap:6px}
+.op{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:10px;text-align:left;background:var(--panel);border:1px solid transparent;border-radius:10px;padding:8px 12px;min-height:44px}
+.op:hover{border-color:var(--hover)}
+.op>span:first-child{color:var(--mute);font-weight:600;font-size:14px}
+.op>span:last-child{overflow-x:auto;overflow-y:hidden}
+.op.ok{border-color:#4f9a5a;background:#15231a}.op.no{border-color:#a05050;background:#261616}
+.qa{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px;line-height:1.8;color:var(--soft)}
+.qa.nf{color:var(--mute)}
+.rev{margin-top:12px;justify-self:start;background:transparent;border:1px solid var(--line);border-radius:10px;min-height:38px;padding:0 14px;color:var(--mute);font-size:14px}
+.har{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:500;color:var(--mute);margin-left:6px}
+.cns{display:grid;gap:8px}
+.ovw{background:linear-gradient(180deg,rgba(255,106,61,.08),rgba(255,106,61,.02));border:1px solid rgba(255,106,61,.28);border-radius:12px;padding:14px 18px;font-size:16px;line-height:1.85}.ovw b{display:block;color:var(--acc);font-size:13px;letter-spacing:.04em;margin-bottom:4px}.ovw p{margin:0}.ovw ul{margin:0;padding-inline-start:20px}.ovw li{margin:2px 0}
+.cn{margin:0;background:var(--panel);border-right:3px solid var(--acc);border-radius:10px;padding:12px 16px;font-size:16.5px;line-height:1.9}
+.fsh{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:8px}
+.fs{background:var(--panel);border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;gap:4px}
+.fs b{font-size:13px;font-weight:600;color:var(--mute);text-transform:none}
+.fs .fm{color:var(--acc);overflow-x:auto;overflow-y:hidden}
+.fs .fm .katex-display{margin:.2em 0}
+.fs i{font-style:normal;color:var(--soft);font-size:14.5px}
+.sol{border-left:2px solid var(--acc);padding-left:12px;margin-top:4px}
+.sl{display:block;font-size:12px;font-weight:600;color:var(--acc);letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.ws{grid-template-columns:minmax(0,1fr) auto;border-top:0;padding:5px 0}
+.ws .eq{overflow-x:auto;overflow-y:hidden}
+.ws .tx{font-size:15.5px;color:var(--ink)}
+.ws .cm{color:var(--mute);font-size:14px;max-width:34ch}
+.wq em{display:inline-block;font-style:normal;font-size:12px;font-weight:600;color:var(--acc);background:#2a1a14;border-radius:6px;padding:1px 8px;margin-right:8px}
+.wa{border-top:0;margin-top:6px;color:#9fd8a5}
+.tf{overflow-x:auto;overflow-y:hidden;color:var(--ink)}
+.dg{width:100%;height:auto;display:block;font-family:Inter,sans-serif}
+@media(max-width:760px){.ws .cm{max-width:none}}
+.stp.inf li{direction:ltr;font-size:16px;line-height:1.8}
+.stp.inf b{font-weight:600;color:var(--soft)}
+.stp.inf .in{display:inline;color:var(--mute);font-size:14.5px;margin-left:8px;unicode-bidi:isolate}
+.fc .tr.ti{font-size:16px;color:var(--ink);line-height:1.8}
+.lb.fl{gap:12px}
+.lb.fl>.cn{margin-top:6px}
+.qc{border-color:var(--line)}
+.qc .ar{unicode-bidi:plaintext}
+@media(max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}.seg.u{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<nav class="band nav"><div class="wrap">
+  <div class="brand">MATH012 <span>Study</span></div>
+</div></nav>
+<header class="band"><div class="wrap top">
+  <div>
+    <p class="kicker" id="kick">Math 012 · Lectures 5.1 – 13.3</p>
+    <h1 id="h1">Lessons</h1>
+    <p class="sub" id="sub"></p>
+  </div>
+  <div class="stats">
+    <div class="big"><b id="n">0</b><span id="nl"></span></div>
+    <div class="mix" id="mix"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+</div></header>
+
+<div class="band ctl"><div class="wrap">
+  <div class="f"><span>Chapter</span><div class="row"><div class="seg u" id="ch"></div></div></div>
+  <div class="f" id="lesrow" hidden><span>Lesson</span><div class="row"><div class="seg" id="lesf"></div></div></div>
+  <div class="f" id="revrow"><span>Review</span><div class="row"><div class="seg" id="only"></div><div class="seg" id="clrw" hidden><button type="button" id="clr">Clear marked</button></div><span class="note" id="mnote">Tap the bookmark on a lesson to mark it for review.</span></div></div>
+  <div class="f" id="hiderow" hidden><span>Formula</span><div class="row"><div class="seg" id="hide"></div></div></div>
+  <div class="f"><span>Search</span><div class="search"><input id="q" type="search" placeholder="Search a topic…" autocomplete="off" aria-label="Search"></div></div>
+</div></div>
+
+<main class="band"><div class="wrap">
+  <p class="hint" id="hint" hidden></p>
+  <div class="gbar" id="gbar"><button type="button" id="gall">Expand all</button></div>
+  <div id="out"></div>
+</div></main>
+
+<footer class="band"><div class="wrap" id="foot">All explanations, formulas and examples come from the Math 012 lecture notes (5.1, 5.2, 5.3, 6.2–6.5, 7.1–7.5, 9.1–9.2, 10.1, 10.4, 11.1–11.4, 12.1–12.3, 13.1–13.3).</div><div class="wrap" id="visits" style="margin-top:8px">— today · — visitors in total</div><div class="wrap credit">Made by <b>GRAVITAS</b><a href="https://t.me/ItsGRAVITAS" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.1 2.9 11.2c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.3-.5-1.8-1.3-1.5zM9 13.9l8.6-5.4c.4-.3.8-.1.5.2l-7.1 6.4-.3 3.1z"/></svg>Telegram</a><a href="https://github.com/Its-GRAVITAS" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a></div></footer>
+
+<script>
+const L=__DATA__;
+const CH={5:"#ff6a3d",6:"#f2b84b",7:"#6fb3ff",9:"#7ee0a8",10:"#c79bff",11:"#ff8fb1",12:"#5fd4d0",13:"#e8e07a"};
+const CHS=[5,6,7,9,10,11,12,13];
+const SECS=["Overview","Key formulas","Steps","Graphs","Worked examples","Common mistakes","Don't confuse","Practice"];
+let marks=new Set(),st={mode:"lessons",ch:"all",only:"all",q:"",les:"all",hide:"show"};
+try{marks=new Set(JSON.parse(localStorage.getItem("math012marks")||"[]"))}catch(e){}
+function save(){try{localStorage.setItem("math012marks",JSON.stringify([...marks]))}catch(e){}}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const m=s=>"\\("+esc(s)+"\\)";           // pure latex
+const D=s=>"\\["+esc(s.includes(",\\ ")?"\\begin{gathered}"+s.split(",\\ ").join("\\\\")+"\\end{gathered}":s)+"\\]";
+const t=s=>esc(s);                        // text with $..$
+const BM='<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
+function render(el){
+  if(!window.renderMathInElement){setTimeout(()=>render(el),120);return}
+  renderMathInElement(el,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false},{left:"$",right:"$",display:false}],throwOnError:false,ignoredTags:["script","noscript","style","textarea","pre","option"]});
+}
+function seg(id,items,key,cb){
+  const el=$(id);el.innerHTML=items.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${String(st[key])===String(v)}">${l}</button>`).join("");
+  el.onclick=e=>{const b=e.target.closest("button");if(!b)return;st[key]=b.dataset.v;[...el.children].forEach(x=>x.setAttribute("aria-pressed",x===b));cb&&cb();draw()};
+}
+const TABLE=[["\\theta","\\sin","\\cos","\\tan","\\csc","\\sec","\\cot"],
+["0","0","1","0","-","1","-"],
+["30^\\circ=\\frac\\pi6","\\frac12","\\frac{\\sqrt3}2","\\frac{\\sqrt3}3","2","\\frac{2\\sqrt3}3","\\sqrt3"],
+["45^\\circ=\\frac\\pi4","\\frac{\\sqrt2}2","\\frac{\\sqrt2}2","1","\\sqrt2","\\sqrt2","1"],
+["60^\\circ=\\frac\\pi3","\\frac{\\sqrt3}2","\\frac12","\\sqrt3","\\frac{2\\sqrt3}3","2","\\frac{\\sqrt3}3"],
+["90^\\circ=\\frac\\pi2","1","0","-","1","-","0"]];
+function table(){return `<div class="tw"><table class="vt"><tr>${TABLE[0].map(x=>`<th>${m(x)}</th>`).join("")}</tr>${TABLE.slice(1).map(r=>`<tr>${r.map(x=>`<td>${x==="-"?'<span style="color:var(--mute)">undefined</span>':m(x)}</td>`).join("")}</tr>`).join("")}</table></div>`}
+function lesson(l){
+  const figs=[...(l.dg||[]),...(l.gs||[])],nd=(l.dg||[]).length;
+  const R={
+    o:i=>`<p class="cn ar">${t(l.ov[i])}</p>`,
+    i:i=>{const r=l.info[i];return `<li><span><b>${esc(r[0])}:</b> ${t(r[1])}${r[2]?` <span class="ar in">${t(r[2])}</span>`:""}</span></li>`},
+    k:i=>{const r=l.key[i];return `<div class="fs"><b>${esc(r[0])}</b><div class="fm">${D(r[1])}</div>${r[2]?`<i class="ar">${t(r[2])}</i>`:""}</div>`},
+    s:i=>`<li><span>${t(l.steps[i])}</span></li>`,
+    f:i=>(l.dg||[])[i],g:i=>(l.gs||[])[i],
+    e:i=>{const e=l.ex[i];return `<div class="we"><p class="wq"><em>Example</em>${t(e.q)}</p>${(e.s&&e.s.length)?`<div class="sol"><span class="sl">Solution</span>${e.s.map(s=>`<div class="ws"><div class="eq">${s[0][0]==="§"?`<span class="tx">${t(s[0].slice(1))}</span>`:m("\\displaystyle "+s[0])}</div>${s[1]?`<div class="cm ar">${t(s[1])}</div>`:""}</div>`).join("")}</div>`:""}${e.a?`<div class="wa">${m("\\boxed{\\displaystyle "+e.a+"}")}</div>`:""}</div>`},
+    m:i=>{const x=l.mist[i];return `<div class="mi"><div class="w">✗ ${m(x[0])}</div><div class="r">✓ ${m(x[1])}</div><div class="ar">${t(x[2])}</div></div>`},
+    d:i=>{const x=l.diff[i];return `<div class="tip ar"><b>${t(x[0])}</b>${t(x[1])}</div>`},
+    T:()=>table()};
+  const W={i:x=>`<ol class="stp inf">${x}</ol>`,s:x=>`<ol class="stp">${x}</ol>`,k:x=>`<div class="fsh">${x}</div>`,f:x=>`<div class="pls">${x}</div>`,g:x=>`<div class="pls">${x}</div>`,m:x=>`<div class="mis">${x}</div>`};
+  const grp=c=>c==="g"?"f":c;let b=l.intro?`<div class="ovw ar"><b>نظرة عامة</b><p>${t(l.intro)}</p></div>`:"",cur=null,buf="";
+  const flush=()=>{if(cur!==null)b+=(W[cur]||(x=>x))(buf);buf=""};
+  for(const [c,i] of l.flow){const gc=grp(c);if(gc!==cur||!W[gc]){flush();cur=gc}buf+=R[c](i)}
+  flush();
+  
+  const mk=marks.has(l.s);
+  return `<details class="les${mk?" mkd":""}" data-s="${l.s}"><summary><span class="lt">${l.s} · ${esc(l.t)}</span><span class="la ar">${t(l.ar)}</span><span class="lr"><button type="button" class="mk" aria-label="Mark for review" aria-pressed="${mk}">${BM}</button><i class="chev"></i></span></summary><div class="lb fl">${b}</div></details>`;
+}
+const hay=l=>(l.s+" "+JSON.stringify(l,(k,v)=>["dg","gs","flow","g"].includes(k)?undefined:v)).toLowerCase();
+const HAY=Object.fromEntries(L.map(l=>[l.s,hay(l)]));
+function lessons(){
+  const q=st.q.trim().toLowerCase();
+  return L.filter(l=>(st.ch==="all"||l.ch==st.ch)&&(st.mode!=="lessons"||st.only==="all"||marks.has(l.s))&&(st.mode==="practice"||!q||HAY[l.s].includes(q))&&(st.mode!=="practice"||st.les==="all"||l.s===st.les));
+}
+function group(ls,fn,unit){
+  let o="";for(const c of CHS){const g=ls.filter(l=>l.ch==c);if(!g.length)continue;const html=fn(g);if(!html.n)continue;
+  o+=`<div class="grp"><h2>Chapter ${c}</h2><span>${html.n} ${unit}${html.n>1?"s":""}</span></div>${html.h}`}
+  return o;
+}
+function shuf(n,seed){const a=[...Array(n).keys()];let s=seed;for(let i=n-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function hash(str){let h=7;for(const c of str)h=(h*31+c.charCodeAt(0))%100000;return h}
+function qcard(l,x,i){
+  const ord=x.a!=null?shuf(x.o.length,hash(x.q)):[...x.o.keys()];
+  const ops=x.o.length?`<div class="ops">${ord.map((k,j)=>`<button type="button" class="op" data-k="${k}"><span>${"abcde"[j]}</span><span>${m("\\displaystyle "+x.o[k])}</span></button>`).join("")}</div>`:`<button type="button" class="rev">Show answer</button>`;
+  return `<div class="card qc" data-a="${x.a==null?"":x.a}"><div class="meta"><span class="pg">${l.s}</span><span>Q${i+1}</span></div><p class="qq">${t(x.q)}</p>${ops}<div class="qa ar" hidden></div><template>${x.w?t(x.w):""}</template></div>`;
+}
+function stats(ls,count,unit,f){
+  $("n").textContent=count;$("nl").textContent=unit;f=f||(l=>1);
+  const per=CHS.map(c=>[c,ls.filter(l=>l.ch==c).reduce((a,l)=>a+f(l),0)]).filter(x=>x[1]);
+  $("mix").innerHTML=per.map(([c,k])=>`<i style="flex:${k};background:${CH[c]}"></i>`).join("");
+  $("legend").innerHTML=per.map(([c,k])=>`<span class="dot" style="--c:${CH[c]}">Ch ${c} · ${k}</span>`).join("");
+}
+function draw(){
+  const ls=lessons(),out=$("out"),q=st.q.trim().toLowerCase();
+  $("revrow").hidden=st.mode!=="lessons";$("hiderow").hidden=st.mode!=="formulas";$("lesrow").hidden=st.mode!=="practice";$("gbar").hidden=st.mode!=="lessons";
+  $("clrw").hidden=!marks.size;$("mnote").hidden=!!marks.size;
+  document.body.classList.toggle("hf",st.mode==="formulas"&&st.hide==="hide");
+  const hint=$("hint");hint.hidden=true;
+  if(st.mode==="lessons"){
+    $("h1").textContent="Lessons";$("sub").textContent="Every lesson from the lecture notes with an Arabic explanation, formulas, worked examples and common mistakes.";
+    stats(ls,ls.length,ls.length===1?"lesson":"lessons");
+    out.innerHTML=group(ls,g=>({n:g.length,h:g.map(lesson).join("")}),"lesson")||`<p class="empty">${st.only==="marked"?"No marked lessons yet.":"Nothing matches your search."}</p>`;
+    $("gall").textContent="Expand all";
+  }else if(st.mode==="formulas"){
+    $("h1").textContent="Formulas";$("sub").textContent="Every key formula and rule from the notes. Hide the formulas to test yourself, then tap a card to reveal it.";
+    let tot=0;const fl=l=>[...l.info.map(r=>[r[0],r[1],r[2],1]),...l.key].filter(r=>!q||(r.join(" ")+" "+l.t).toLowerCase().includes(q));
+    out.innerHTML=group(ls,g=>{const cards=g.flatMap(l=>fl(l).map(r=>`<div class="card fc"><div class="meta"><span class="pg">${l.s}</span><span>${esc(l.t)}</span></div><p class="en">${esc(r[0])}</p>${r[3]?`<div class="tr ti">${t(r[1])}</div>`:`<div class="tr">${D(r[1])}</div>`}${r[2]?`<p class="exar ar">${t(r[2])}</p>`:""}</div>`));tot+=cards.length;return{n:cards.length,h:`<div class="grid">${cards.join("")}</div>`}},"formula")||`<p class="empty">Nothing matches your search.</p>`;
+    stats(ls,tot,"formulas",l=>fl(l).length);
+    if(st.hide==="hide"){hint.hidden=false;hint.textContent="Formulas hidden. Try to remember each one, then tap the card to reveal it."}
+    render(out);
+  }else{
+    $("h1").textContent="Practice";$("sub").textContent="The multiple-choice and written questions from the lectures. Pick an answer to check it.";
+    let tot=0;
+    out.innerHTML=group(ls,g=>{const cs=g.flatMap(l=>l.qs.map((x,i)=>[l,x,i]).filter(([l,x])=>!q||(x.q+" "+x.o.join(" ")+" "+l.t).toLowerCase().includes(q)).map(([l,x,i])=>qcard(l,x,i)));tot+=cs.length;return{n:cs.length,h:`<div class="grid">${cs.join("")}</div>`}},"question")||`<p class="empty">No questions here.</p>`;
+    stats(ls,tot,"questions",l=>l.qs.length);
+    render(out);
+  }
+}
+function setMode(v){st.mode="lessons";draw()}
+
+seg("ch",[["all","All"],...CHS.map(c=>[c,c])],"ch",()=>{st.les="all";lesf()});
+function lesf(){seg("lesf",[["all","All"],...L.filter(l=>(st.ch==="all"||l.ch==st.ch)&&l.qs.length).map(l=>[l.s,l.s])],"les")}
+lesf();
+seg("only",[["all","All"],["marked","Marked"]],"only");
+seg("hide",[["show","Show"],["hide","Hide"]],"hide");
+$("q").oninput=e=>{st.q=e.target.value;draw()};
+let arm=0;$("clr").onclick=()=>{const b=$("clr");if(!arm){arm=1;b.classList.add("arm");b.textContent="Tap again to clear";setTimeout(()=>{arm=0;b.classList.remove("arm");b.textContent="Clear marked"},2500);return}arm=0;marks.clear();save();b.classList.remove("arm");b.textContent="Clear marked";draw()};
+$("gall").onclick=()=>{const ds=[...document.querySelectorAll(".les")];const open=$("gall").textContent==="Expand all";ds.forEach(d=>d.open=open);$("gall").textContent=open?"Collapse all":"Expand all"};
+$("out").addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("les")&&d.open&&!d.dataset.r){d.dataset.r=1;render(d)}},true);
+$("out").addEventListener("click",e=>{
+  const mk=e.target.closest(".mk");
+  if(mk){e.preventDefault();e.stopPropagation();const d=mk.closest(".les"),s=d.dataset.s;marks.has(s)?marks.delete(s):marks.add(s);save();const on=marks.has(s);mk.setAttribute("aria-pressed",on);d.classList.toggle("mkd",on);$("clrw").hidden=!marks.size;$("mnote").hidden=!!marks.size;if(st.only==="marked"&&!on)draw();return}
+  const go=e.target.closest(".goq");if(go){st.ch=L.find(l=>l.s===go.dataset.l).ch;seg("ch",[["all","All"],...CHS.map(c=>[c,c])],"ch",()=>{st.les="all";lesf()});st.les=go.dataset.l;lesf();st.q="";$("q").value="";setMode("practice");return}
+  const fc=e.target.closest(".fc");if(fc&&st.hide==="hide"){fc.classList.toggle("open");return}
+  const op=e.target.closest(".op"),rv=e.target.closest(".rev");
+  if(op||rv){const c=(op||rv).closest(".qc"),qa=c.querySelector(".qa"),w=c.querySelector("template").innerHTML,a=c.dataset.a;
+    if(a===""){if(op){c.querySelectorAll(".op").forEach(x=>x.classList.remove("no"));op.classList.add("no");op.style.borderColor="var(--hover)";op.style.background="var(--hover)"}
+      qa.className="qa ar nf";qa.innerHTML="الإجابة النهائية مو مكتوبة في ملفات المحاضرة، فما نقدر نأكد لك الصح. حلّه بنفسك على طريقة الأمثلة اللي في الدرس.";qa.hidden=false;return}
+    if(rv){qa.className="qa ar";qa.innerHTML=w;qa.hidden=false;render(qa);return}
+    c.querySelectorAll(".op").forEach(x=>{x.classList.remove("ok","no");if(x.dataset.k===a)x.classList.add("ok")});
+    if(op&&op.dataset.k!==a)op.classList.add("no");
+    qa.className="qa ar";qa.innerHTML=(op&&op.dataset.k===a?"✓ صح! ":"✗ الإجابة الصحيحة باللون الأخضر. ")+w;qa.hidden=false;render(qa)}
+});
+st.mode="lessons";draw();
+</script>
+<script data-goatcounter="https://its-gravitas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  var el=document.getElementById('visits'),u='https://its-gravitas.goatcounter.com/counter/TOTAL.json';
+  function get(q){
+    return fetch(u+q).then(function(r){return r.ok?r.json():(r.status===404?{count:'0'}:null)}).then(function(d){return d&&d.count?d.count:null});
+  }
+  function show(){
+    var t=new Date(),day=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+    Promise.all([get('?start='+day),get('')]).then(function(v){
+      el.textContent=(v[0]!=null?v[0]:'—')+' today · '+(v[1]!=null?v[1]:'—')+' visitors in total';
+    }).catch(function(){});
+  }
+  show();
+})();
+</script>
+</body>
+</html>

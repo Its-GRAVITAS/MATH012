@@ -1,6 +1,16 @@
 # MATH012 Study
 
-Study site for Math 012, lectures 5.1 – 13.3: lessons with Arabic explanations, formulas, diagrams and worked examples. All content comes from the lecture notes.
+A study site for **Math 012**, lectures 5.1 – 13.3. Every lesson is explained in Arabic, with diagrams and four worked examples. All content comes from the lecture notes.
+
+**Live site:** https://its-gravitas.github.io/MATH012/
+
+## What's in each lesson
+
+- **Overview:** a short paragraph that says what the topic is and what the lesson does with it.
+- **Explanation:** the rules, notes and diagrams, in the same order as the lecture file.
+- **Worked examples:** four examples, each a different kind of question, with every step explained.
+
+The site also has search, a chapter filter and bookmarks for review.
 
 ## Lectures
 
@@ -15,8 +25,28 @@ Study site for Math 012, lectures 5.1 – 13.3: lessons with Arabic explanations
 | 12 | 12.1 Parabolas · 12.2 Ellipses · 12.3 Hyperbolas |
 | 13 | 13.1 Sequences and summation notation · 13.2 Arithmetic sequences · 13.3 Geometric sequences |
 
-## Lessons
+## Project layout
 
-Each lesson opens with a short overview, then follows the same order as its lecture file, with formulas, diagrams and four worked examples.
+```
+index.html                 The built site (served by GitHub Pages)
+src/
+  build.py                 Builds index.html from the files below
+  template.html            Page layout and scripts
+  style.css                Site styles
+  content/ch05.py … ch13.py   Lesson text, rules and examples, one file per chapter
+  diagrams/                Diagram code for the lessons
+  overviews.py             The overview paragraph of each lesson
+  lesson_order.py          The order of the parts inside each lesson
+  review_fixes.py          Wording and order fixes from the clarity review
+tools/dump_lessons.py      Prints lessons as plain text for proofreading
+```
 
-Made by GRAVITAS.
+To rebuild the site after editing anything in `src/`:
+
+```
+python3 src/build.py
+```
+
+## Credits
+
+Made by **GRAVITAS** · [Telegram](https://t.me/ItsGRAVITAS) · [GitHub](https://github.com/Its-GRAVITAS)
