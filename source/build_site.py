@@ -6,7 +6,7 @@ for f in ['lessons/chapter_05_trigonometric_functions_of_angles','lessons/chapte
           'lessons/chapter_07_analytic_trigonometry','lessons/chapter_09_vectors','lessons/chapter_10_systems_of_equations',
           'lessons/chapter_11_matrices','lessons/chapter_11_inverses_and_determinants','lessons/chapter_12_conic_sections',
           'lessons/chapter_13_sequences','diagrams/diagrams_chapters_05_to_11','diagrams/diagrams_chapters_11_to_13',
-          'lesson_order','lesson_overviews']: _load(f+'.py')
+          'lesson_order','lesson_overviews','english_translation']: _load(f+'.py')
 ALL=L5+L6+L7+L9+L10+L11+L12+L13
 _load('clarity_review_fixes.py')
 COL=['#ff6a3d','#6fb3ff','#7ee0a8']
@@ -134,5 +134,6 @@ for l in ALL: l['intro']=INTRO[l['s']]; l['qs']=[]
 data=json.dumps(ALL,ensure_ascii=False).replace('</','<\\/')
 tpl=open(os.path.join(SRC,'page_template.html'),encoding='utf-8').read()
 css=open(os.path.join(SRC,'page_style.css'),encoding='utf-8').read()
-out=tpl.replace('/*__CSS__*/',css).replace('__DATA__',data)
+en=json.dumps(ENGLISH,ensure_ascii=False).replace('</','<\\/')
+out=tpl.replace('/*__CSS__*/',css).replace('__DATA__',data).replace('__ENGLISH__',en)
 open(os.path.join(ROOT,'index.html'),'w',encoding='utf-8').write(out); print(len(out))

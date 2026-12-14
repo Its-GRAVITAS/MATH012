@@ -1,6 +1,6 @@
 # MATH012 Study
 
-Study site for **Math 012**. Every lecture from 5.1 to 13.3 is explained in clear Arabic, step by step, using only the lecture notes.
+Study site for **Math 012**. Every lecture from 5.1 to 13.3 is explained step by step, in Arabic or English, using only the lecture notes.
 
 ### 🔗 [Open the site](https://its-gravitas.github.io/MATH012/)
 
@@ -10,6 +10,7 @@ Study site for **Math 012**. Every lecture from 5.1 to 13.3 is explained in clea
 - The explanation follows the same order as the lecture.
 - Diagrams wherever they help.
 - Four worked examples per lesson, with every step explained.
+- An English / عربي button to switch the language of the explanations.
 - Search, a chapter filter, and bookmarks to save lessons for review.
 
 ## Lectures

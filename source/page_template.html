@@ -61,6 +61,13 @@ body.hf .fc{cursor:pointer;border-color:var(--card)}
 .har{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:500;color:var(--mute);margin-left:6px}
 .cns{display:grid;gap:8px}
 .ovw{background:linear-gradient(180deg,rgba(255,106,61,.08),rgba(255,106,61,.02));border:1px solid rgba(255,106,61,.28);border-radius:12px;padding:14px 18px;font-size:16px;line-height:1.85}.ovw b{display:block;color:var(--acc);font-size:13px;letter-spacing:.04em;margin-bottom:4px}.ovw p{margin:0}.ovw ul{margin:0;padding-inline-start:20px}.ovw li{margin:2px 0}
+.lang{font:600 13px Inter,"IBM Plex Sans Arabic",sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.lang:hover{border-color:var(--acc);color:var(--acc)}
+body.en .ar{font-family:Inter,system-ui,sans-serif;direction:ltr;text-align:left}
+body.en .la{display:none}
+body.en .stp li{direction:ltr}
+body.en .cn{border-right:0;border-left:3px solid var(--acc)}
+body.en .tip b{text-align:left}
 .cn{margin:0;background:var(--panel);border-right:3px solid var(--acc);border-radius:10px;padding:12px 16px;font-size:16.5px;line-height:1.9}
 .fsh{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:8px}
 .fs{background:var(--panel);border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;gap:4px}
@@ -93,6 +100,7 @@ body.hf .fc{cursor:pointer;border-color:var(--card)}
 <body>
 <nav class="band nav"><div class="wrap">
   <div class="brand">MATH012 <span>Study</span></div>
+  <button type="button" class="lang" id="lang" aria-label="Switch language">English</button>
 </div></nav>
 <header class="band"><div class="wrap top">
   <div>
@@ -125,6 +133,11 @@ body.hf .fc{cursor:pointer;border-color:var(--card)}
 
 <script>
 const L=__DATA__;
+const EN=__ENGLISH__;
+let LANG="ar";try{LANG=localStorage.getItem("math012lang")||"ar"}catch(e){}
+const tr=s=>LANG==="en"&&EN[s]||s;
+const escT=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const trFig=h=>LANG==="en"?h.replace(/>([^<>]*[\u0600-\u06FF][^<>]*)</g,(a,x)=>">"+(EN[x]?escT(EN[x]):x)+"<"):h;
 const CH={5:"#ff6a3d",6:"#f2b84b",7:"#6fb3ff",9:"#7ee0a8",10:"#c79bff",11:"#ff8fb1",12:"#5fd4d0",13:"#e8e07a"};
 const CHS=[5,6,7,9,10,11,12,13];
 const SECS=["Overview","Key formulas","Steps","Graphs","Worked examples","Common mistakes","Don't confuse","Practice"];
@@ -132,7 +145,7 @@ let marks=new Set(),st={mode:"lessons",ch:"all",only:"all",q:"",les:"all",hide:"
 try{marks=new Set(JSON.parse(localStorage.getItem("math012marks")||"[]"))}catch(e){}
 function save(){try{localStorage.setItem("math012marks",JSON.stringify([...marks]))}catch(e){}}
 const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const esc=s=>String(tr(s)).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const m=s=>"\\("+esc(s)+"\\)";           // pure latex
 const D=s=>"\\["+esc(s.includes(",\\ ")?"\\begin{gathered}"+s.split(",\\ ").join("\\\\")+"\\end{gathered}":s)+"\\]";
 const t=s=>esc(s);                        // text with $..$
@@ -159,13 +172,13 @@ function lesson(l){
     i:i=>{const r=l.info[i];return `<li><span><b>${esc(r[0])}:</b> ${t(r[1])}${r[2]?` <span class="ar in">${t(r[2])}</span>`:""}</span></li>`},
     k:i=>{const r=l.key[i];return `<div class="fs"><b>${esc(r[0])}</b><div class="fm">${D(r[1])}</div>${r[2]?`<i class="ar">${t(r[2])}</i>`:""}</div>`},
     s:i=>`<li><span>${t(l.steps[i])}</span></li>`,
-    f:i=>(l.dg||[])[i],g:i=>(l.gs||[])[i],
+    f:i=>trFig((l.dg||[])[i]),g:i=>(l.gs||[])[i],
     e:i=>{const e=l.ex[i];return `<div class="we"><p class="wq"><em>Example</em>${t(e.q)}</p>${(e.s&&e.s.length)?`<div class="sol"><span class="sl">Solution</span>${e.s.map(s=>`<div class="ws"><div class="eq">${s[0][0]==="§"?`<span class="tx">${t(s[0].slice(1))}</span>`:m("\\displaystyle "+s[0])}</div>${s[1]?`<div class="cm ar">${t(s[1])}</div>`:""}</div>`).join("")}</div>`:""}${e.a?`<div class="wa">${m("\\boxed{\\displaystyle "+e.a+"}")}</div>`:""}</div>`},
     m:i=>{const x=l.mist[i];return `<div class="mi"><div class="w">✗ ${m(x[0])}</div><div class="r">✓ ${m(x[1])}</div><div class="ar">${t(x[2])}</div></div>`},
     d:i=>{const x=l.diff[i];return `<div class="tip ar"><b>${t(x[0])}</b>${t(x[1])}</div>`},
     T:()=>table()};
   const W={i:x=>`<ol class="stp inf">${x}</ol>`,s:x=>`<ol class="stp">${x}</ol>`,k:x=>`<div class="fsh">${x}</div>`,f:x=>`<div class="pls">${x}</div>`,g:x=>`<div class="pls">${x}</div>`,m:x=>`<div class="mis">${x}</div>`};
-  const grp=c=>c==="g"?"f":c;let b=l.intro?`<div class="ovw ar"><b>نظرة عامة</b><p>${t(l.intro)}</p></div>`:"",cur=null,buf="";
+  const grp=c=>c==="g"?"f":c;let b=l.intro?`<div class="ovw ar"><b>${LANG==="en"?"Overview":"نظرة عامة"}</b><p>${t(l.intro)}</p></div>`:"",cur=null,buf="";
   const flush=()=>{if(cur!==null)b+=(W[cur]||(x=>x))(buf);buf=""};
   for(const [c,i] of l.flow){const gc=grp(c);if(gc!==cur||!W[gc]){flush();cur=gc}buf+=R[c](i)}
   flush();
@@ -173,7 +186,7 @@ function lesson(l){
   const mk=marks.has(l.s);
   return `<details class="les${mk?" mkd":""}" data-s="${l.s}"><summary><span class="lt">${l.s} · ${esc(l.t)}</span><span class="la ar">${t(l.ar)}</span><span class="lr"><button type="button" class="mk" aria-label="Mark for review" aria-pressed="${mk}">${BM}</button><i class="chev"></i></span></summary><div class="lb fl">${b}</div></details>`;
 }
-const hay=l=>(l.s+" "+JSON.stringify(l,(k,v)=>["dg","gs","flow","g"].includes(k)?undefined:v)).toLowerCase();
+const hay=l=>(l.s+" "+JSON.stringify(l,(k,v)=>["dg","gs","flow","g"].includes(k)?undefined:(typeof v==="string"&&EN[v]?v+" "+EN[v]:v))).toLowerCase();
 const HAY=Object.fromEntries(L.map(l=>[l.s,hay(l)]));
 function lessons(){
   const q=st.q.trim().toLowerCase();
@@ -204,7 +217,7 @@ function draw(){
   document.body.classList.toggle("hf",st.mode==="formulas"&&st.hide==="hide");
   const hint=$("hint");hint.hidden=true;
   if(st.mode==="lessons"){
-    $("h1").textContent="Lessons";$("sub").textContent="Every lesson from the lecture notes with an Arabic explanation, formulas, worked examples and common mistakes.";
+    $("h1").textContent="Lessons";$("sub").textContent=LANG==="en"?"Every lesson from the lecture notes with an English explanation, formulas, worked examples and common mistakes.":"Every lesson from the lecture notes with an Arabic explanation, formulas, worked examples and common mistakes.";
     stats(ls,ls.length,ls.length===1?"lesson":"lessons");
     out.innerHTML=group(ls,g=>({n:g.length,h:g.map(lesson).join("")}),"lesson")||`<p class="empty">${st.only==="marked"?"No marked lessons yet.":"Nothing matches your search."}</p>`;
     $("gall").textContent="Expand all";
@@ -248,6 +261,11 @@ $("out").addEventListener("click",e=>{
     if(op&&op.dataset.k!==a)op.classList.add("no");
     qa.className="qa ar";qa.innerHTML=(op&&op.dataset.k===a?"✓ صح! ":"✗ الإجابة الصحيحة باللون الأخضر. ")+w;qa.hidden=false;render(qa)}
 });
+function setLang(v){LANG=v;try{localStorage.setItem("math012lang",v)}catch(e){}
+  document.body.classList.toggle("en",v==="en");$("lang").textContent=v==="en"?"عربي":"English";$("lang").setAttribute("lang",v==="en"?"ar":"en")}
+$("lang").onclick=()=>{const open=[...document.querySelectorAll(".les[open]")].map(d=>d.dataset.s);setLang(LANG==="en"?"ar":"en");draw();
+  document.querySelectorAll(".les").forEach(d=>{if(open.includes(d.dataset.s))d.open=true})};
+setLang(LANG);
 st.mode="lessons";draw();
 </script>
 <script data-goatcounter="https://its-gravitas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
