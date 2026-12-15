@@ -145,8 +145,6 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding
 .plot path{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
 .rev{margin-top:12px;justify-self:start;background:transparent;border:1px solid var(--line);border-radius:10px;min-height:38px;padding:0 14px;color:var(--mute);font-size:14px}
 .ovw{background:linear-gradient(180deg,rgba(255,106,61,.08),rgba(255,106,61,.02));border:1px solid rgba(255,106,61,.28);border-radius:12px;padding:14px 18px;font-size:16px;line-height:1.85}.ovw b{display:block;color:var(--acc);font-size:13px;letter-spacing:.04em;margin-bottom:4px}.ovw p{margin:0}.ovw ul{margin:0;padding-inline-start:20px}.ovw li{margin:2px 0}
-.lang{font:600 13px Inter,"IBM Plex Sans Arabic",sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
-.lang:hover{border-color:var(--acc);color:var(--acc)}
 body.lng-en .ar{direction:ltr;text-align:left}
 body.lng-en .la{display:none}
 body.lng-en .stp li{direction:ltr}
@@ -186,3 +184,19 @@ body.lng-en .tip b{text-align:left}
 .swipe:has(+ .tw.scrolls){display:block}
 .credit a{min-height:44px;padding:0 4px}
 @media(max-width:560px){.pl{padding:10px 8px}}
+/* Nav: language button and the Lessons / Summary switch, in the same segmented style */
+.navr{display:flex;align-items:center;gap:8px}
+.nav .seg button{min-height:34px;font-size:14px;padding:0 12px}
+#lang{color:var(--ink);font-family:Inter,"IBM Plex Sans Arabic",sans-serif}
+#lang:hover{color:var(--acc)}
+@media(max-width:560px){.nav .brand span{display:none}.nav .seg button{min-height:40px;padding:0 9px;font-size:13.5px}.navr{gap:6px}}
+/* Summary page */
+.sp{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px 20px;margin-bottom:12px;display:grid;gap:12px}
+.sp h3{margin:0;font-size:17px;font-weight:600}
+.sp h3 span{color:var(--mute);font-weight:500;margin-right:6px}
+.sp h4[lang=ar]{direction:rtl}
+.sp h4{text-align:start;margin:6px 0 0;font-size:13px;font-weight:600;color:var(--mute);letter-spacing:.02em}
+.sp h4.hx{color:var(--acc)}
+.stp.sx li::before{color:#7ee0a8}
+@media(max-width:760px){.sp{padding:16px}}
+.grp{flex-wrap:wrap}.grp h2{min-width:0}

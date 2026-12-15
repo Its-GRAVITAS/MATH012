@@ -6,7 +6,7 @@ for f in ['lessons/chapter_05_trigonometric_functions_of_angles','lessons/chapte
           'lessons/chapter_07_analytic_trigonometry','lessons/chapter_09_vectors','lessons/chapter_10_systems_of_equations',
           'lessons/chapter_11_matrices','lessons/chapter_11_inverses_and_determinants','lessons/chapter_12_conic_sections',
           'lessons/chapter_13_sequences','diagrams/diagrams_chapters_05_to_11','diagrams/diagrams_chapters_11_to_13',
-          'lesson_order','lesson_overviews','english_translation']: _load(f+'.py')
+          'lesson_order','lesson_overviews','english_translation','summary_page']: _load(f+'.py')
 ALL=L5+L6+L7+L9+L10+L11+L12+L13
 COL=['#ff6a3d','#6fb3ff','#7ee0a8']
 NS={k:getattr(math,k) for k in ['sin','cos','tan','asin','acos','atan','sqrt']}; NS['abs']=abs
@@ -155,11 +155,17 @@ for l in ALL:
         for x in re.findall(r'>([^<>]*[\u0600-\u06FF][^<>]*)<',d):
             if _NB(x) not in ENGLISH: _missing.add((l['s'],x))
 for s_,x in sorted(_missing): print('NO ENGLISH',s_,x[:80])
+# The Summary page: formulas, then Arabic sentences whose English goes into the translations
+S=[dict(ch=c['ch'],t=c['t'],parts=[dict(s=p['s'],t=p['t'],f=[list(x) for x in p['f']],k=[a for a,e in p['k']],x=[a for a,e in p['x']]) for p in c['parts']]) for c in SUMMARY]
+for c in SUMMARY:
+    for p in c['parts']:
+        for a,e in p['k']+p['x']: ENGLISH[a]=e
 data=json.dumps(ALL,ensure_ascii=False).replace('</','<\\/')
 en=json.dumps(ENGLISH,ensure_ascii=False).replace('</','<\\/')
 # The page (index.html), styles (Assets/CSS/Main.css) and app code (Assets/JS/App.js) are edited directly.
-# This script only regenerates the two data files the page loads.
+# This script only regenerates the three data files the page loads.
 JS=os.path.join(ROOT,'Assets','JS')
 open(os.path.join(JS,'LessonsData.js'),'w',encoding='utf-8').write('const L='+data+';\n')
+open(os.path.join(JS,'SummaryData.js'),'w',encoding='utf-8').write('const S='+json.dumps(S,ensure_ascii=False).replace('</','<\\/')+';\n')
 open(os.path.join(JS,'EnglishTranslations.js'),'w',encoding='utf-8').write('const EN='+en+';\n')
 print(len(data),len(en))

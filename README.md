@@ -26,6 +26,7 @@ Every lesson includes an overview, the key formulas, diagrams where they help, f
 - **Diagrams and graphs:** visual explanations wherever they make the idea clearer.
 - **Worked examples:** four solved examples per lesson, with every step explained.
 - **Common mistakes:** what students usually get wrong and how to avoid it.
+- **Summary page:** the whole course on one page: for each lesson the formulas to know, what to understand, and the kinds of questions that come in the exam.
 - **Arabic / English:** switch the language of the explanations with one tap.
 - **Filters:** choose a chapter to study exactly what you need.
 - **Search:** find any lesson or topic in seconds.
@@ -39,16 +40,18 @@ Assets/
   CSS/Main.css                   styles
   Images/Favicon.svg             site icon
   JS/LessonsData.js              lessons (explanations, formulas, examples, diagrams)
+  JS/SummaryData.js              the Summary page (formulas, key points, exam questions)
   JS/EnglishTranslations.js      English version of the explanations
-  JS/App.js                      filters, search, lessons, bookmarks, language switch
+  JS/App.js                      filters, search, lessons, summary, bookmarks, language switch
   JS/VisitorCounter.js           visitor counter (visits to this site only)
   Vendor/KaTeX/                  KaTeX 0.16.9 for the math, served from the site itself
 Source/                          Python scripts that generate the two data files
-  build_site.py                  run it to rebuild LessonsData.js and EnglishTranslations.js
+  build_site.py                  run it to rebuild LessonsData.js, SummaryData.js and EnglishTranslations.js
   lessons/                       lesson content, one file per chapter
   diagrams/                      diagram drawings
   lesson_order.py                the order of the parts inside each lesson, and its four examples
   lesson_overviews.py            the overview paragraph at the start of each lesson
+  summary_page.py                the Summary page content, with its English
   english_translation.py         the English text for every Arabic sentence
   print_lessons_as_text.py       prints lessons as plain text for proofreading
 ```

@@ -24,7 +24,13 @@
 <body>
 <nav class="band nav"><div class="wrap">
   <div class="brand">MATH012 <span>Study</span></div>
-  <button type="button" class="lang" id="lang" aria-label="Switch language">English</button>
+  <div class="navr">
+    <div class="seg"><button type="button" id="lang" aria-label="Switch language">English</button></div>
+    <div class="seg" id="mode" role="group" aria-label="Page">
+      <button type="button" data-v="lessons" aria-pressed="true">Lessons</button>
+      <button type="button" data-v="summary" aria-pressed="false">Summary</button>
+    </div>
+  </div>
 </div></nav>
 <header class="band"><div class="wrap top">
   <div>
@@ -42,7 +48,7 @@
 <div class="band ctl"><div class="wrap">
   <div class="f"><span>Chapter</span><div class="row"><div class="seg u" id="ch"></div></div></div>
   <div class="f" id="revrow"><span>Review</span><div class="row"><div class="seg" id="only"></div><div class="seg" id="clrw" hidden><button type="button" id="clr">Clear all marked</button></div><span class="note" id="mnote">Tap the bookmark on a lesson to mark it for review.</span></div></div>
-  <div class="f"><span>Search</span><div class="search"><input id="q" type="search" placeholder="Search a topic…" autocomplete="off" aria-label="Search"></div></div>
+  <div class="f" id="srow"><span>Search</span><div class="search"><input id="q" type="search" placeholder="Search a topic…" autocomplete="off" aria-label="Search"></div></div>
 </div></div>
 
 <main class="band"><div class="wrap">
@@ -53,6 +59,7 @@
 <footer class="band"><div class="wrap" id="foot">All explanations, formulas and examples come from the Math 012 lecture notes (5.1, 5.2, 5.3, 6.2–6.5, 7.1–7.5, 9.1–9.2, 10.1, 10.4, 11.1–11.4, 12.1–12.3, 13.1–13.3).</div><div class="wrap" id="visits">— today · — visitors in total</div><div class="wrap credit">Made by <b>GRAVITAS</b><a href="https://t.me/ItsGRAVITAS" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.1 2.9 11.2c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.3-.5-1.8-1.3-1.5zM9 13.9l8.6-5.4c.4-.3.8-.1.5.2l-7.1 6.4-.3 3.1z"/></svg>Telegram</a><a href="https://github.com/Its-GRAVITAS" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a></div></footer>
 
 <script src="Assets/JS/LessonsData.js"></script>
+<script src="Assets/JS/SummaryData.js"></script>
 <script src="Assets/JS/EnglishTranslations.js"></script>
 <script src="Assets/JS/App.js"></script>
 <script data-goatcounter="https://its-gravitas.goatcounter.com/count" data-goatcounter-settings='{"path": "/MATH012/"}' async src="https://gc.zgo.at/count.js"></script>

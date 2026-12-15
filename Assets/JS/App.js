@@ -126,7 +126,30 @@ function stats(ls){
   $("mix").innerHTML=per.map(([c,k])=>`<i class="c${c}" style="flex:${k}"></i>`).join("");
   $("legend").innerHTML=per.map(([c,k])=>`<span class="dot c${c}">Ch ${c} · ${k}</span>`).join("");
 }
+// The Summary page: for each lesson the formulas to know, what to understand, and what comes in the exam
+let VIEW="lessons";try{VIEW=localStorage.getItem("math012view")==="summary"?"summary":"lessons"}catch(e){}
+function summary(){
+  const ar=LANG==="ar",K=ar?"لازم تعرف":"Must know",X=ar?"يجيك في الاختبار":"In the exam";
+  return S.filter(c=>st.ch==="all"||c.ch==st.ch).map(c=>`<div class="grp"><h2>Chapter ${c.ch} · ${esc(c.t)}</h2><span>${c.parts.length} lesson${c.parts.length>1?"s":""}</span></div>`+
+    c.parts.map(p=>`<section class="sp"><h3><span>${esc(p.s)}</span>${esc(p.t)}</h3>
+      <div class="fsh">${p.f.map(([l,x])=>`<div class="fs"><b>${esc(l)}</b><div class="fm">${D(x)}</div></div>`).join("")}</div>
+      <h4${LA()}>${K}</h4><ol class="stp">${p.k.map(x=>`<li><span${LA()}>${t(x)}</span></li>`).join("")}</ol>
+      <h4 class="hx"${LA()}>${X}</h4><ol class="stp sx">${p.x.map(x=>`<li><span${LA()}>${t(x)}</span></li>`).join("")}</ol></section>`).join("")).join("");
+}
 function draw(){
+  const sm=VIEW==="summary";
+  [...$("mode").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===VIEW));
+  $("revrow").hidden=sm;$("srow").hidden=sm;$("gbar").hidden=sm;
+  $("h1").textContent=sm?"Summary":"Lessons";
+  if(sm){
+    const n=S.filter(c=>st.ch==="all"||c.ch==st.ch).reduce((a,c)=>a+c.parts.length,0);
+    $("sub").textContent=`The whole course on one page: the formulas to know, what to understand, and the kinds of questions that come in the exam, all from the lecture notes.`;
+    $("n").textContent=n;$("nl").textContent=n===1?"lesson":"lessons";
+    const per=CHS.map(c=>[c,(S.find(x=>x.ch==c)||{parts:[]}).parts.length]).filter(x=>x[1]&&(st.ch==="all"||x[0]==st.ch));
+    $("mix").innerHTML=per.map(([c,k])=>`<i class="c${c}" style="flex:${k}"></i>`).join("");
+    $("legend").innerHTML=per.map(([c,k])=>`<span class="dot c${c}">Ch ${c} · ${k}</span>`).join("");
+    const out=$("out");out.innerHTML=summary();render(out);return;
+  }
   const ls=lessons(),out=$("out");
   $("clrw").hidden=!marks.size;$("mnote").hidden=!!marks.size;
   $("sub").textContent=`Every lesson from the lecture notes with ${LANG==="en"?"an English":"an Arabic"} explanation, formulas, worked examples and common mistakes.`;
@@ -150,5 +173,6 @@ function setLang(v){LANG=v;try{localStorage.setItem("math012lang",v)}catch(e){}
   document.body.classList.toggle("lng-en",v==="en");$("lang").textContent=v==="en"?"عربي":"English";$("lang").setAttribute("lang",v==="en"?"ar":"en")}
 $("lang").onclick=()=>{const open=[...document.querySelectorAll(".les[open]")].map(d=>d.dataset.s);setLang(LANG==="en"?"ar":"en");draw();
   document.querySelectorAll(".les").forEach(d=>{if(open.includes(d.dataset.s))d.open=true})};
+$("mode").onclick=e=>{const b=e.target.closest("button");if(!b||b.dataset.v===VIEW)return;VIEW=b.dataset.v;try{localStorage.setItem("math012view",VIEW)}catch(e){}draw();scrollTo(0,0)};
 setLang(LANG);
 draw();
