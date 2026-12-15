@@ -1,6 +1,5 @@
 # conic + extra diagrams for 11.3-13.3
-import re as _re
-def iso(c): return _re.sub(r'[A-Za-z0-9(\[|√−+](?:[^\u0600-\u06FF،]*[^\s\u0600-\u06FF،:(])?',lambda m:'\u2066'+m.group(0)+'\u2069',c)
+# iso() comes from diagrams_chapters_05_to_11.py
 def fig(cap,s): return f'<figure class="pl"><figcaption>{html.escape(iso(cap))}</figcaption>{s}</figure>'
 _tf=texfig
 def texfig(cap,*ts): return _tf(iso(cap),*ts)
@@ -17,9 +16,9 @@ def csvg(xr,yr,curves=(),lines=(),pts=(),segs=(),W=460,maxH=380,step=1,lab=True,
     if xr[0]<=0<=xr[1]: o+=ar(X(0),H-P+6,X(0),P-8,'#5b6068',1.3)
     if lab:
         for t in range(math.ceil(xr[0]),math.floor(xr[1])+1):
-            if t and t%step==0 and yr[0]<=0<=yr[1]: o+=tx(X(t),Y(0)+14,str(t).replace('-','−'),MUT,sz=10)
+            if t and t%step==0 and yr[0]<=0<=yr[1]: o+=tx(X(t),Y(0)+14,str(t).replace('-','−'),MUT,sz=10).replace('<text ','<text class="tk" ')
         for t in range(math.ceil(yr[0]),math.floor(yr[1])+1):
-            if t and t%step==0 and xr[0]<=0<=xr[1]: o+=tx(X(0)-5,Y(t)+4,str(t).replace('-','−'),MUT,'end',10)
+            if t and t%step==0 and xr[0]<=0<=xr[1]: o+=tx(X(0)-5,Y(t)+4,str(t).replace('-','−'),MUT,'end',10).replace('<text ','<text class="tk" ')
     for (x1,y1,x2,y2,c,l) in lines:
         o+=ln(X(x1),Y(y1),X(x2),Y(y2),c,1.4,True)
         if l: o+=tx(X(x2)-4,Y(y2)-6,l,c,'end',11)

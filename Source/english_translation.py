@@ -472,8 +472,8 @@ ENGLISH={
     '$\\sin$: same sign, order (sin cos + cos sin). $\\cos$: opposite sign, order (cos cos ∓ sin sin).',
 'إثبات قانون cos(B−A) من الملف: مثلثين متطابقين على دائرة الوحدة':
     'Proof of the cos(B−A) formula from the notes: two identical triangles on the unit circle',
-'نفس الزاوية ← نفس طول الوتر (البرتقالي) ← cos(B−A) = cos B cos A + sin B sin A':
-    'Same angle → same chord length (orange) → cos(B−A) = cos B cos A + sin B sin A',
+'نفس الزاوية ← نفس طول الوتر (البرتقالي)':
+    'Same angle → same chord length (orange)',
 
 # ---- Lesson 7.3 ----
 'ضعف الزاوية يعني $2A$، ونصف الزاوية يعني $\\frac A2$. لو تعرف دوال الزاوية $A$ تقدر تحسب دوال ضعفها أو نصفها بقوانين، وهي تطلع مباشرة من قوانين الجمع لما نخلي الزاويتين نفس الشي. في هذا الدرس بنتعلم قوانين ضعف الزاوية لـ $\\sin$ و $\\cos$ و $\\tan$، وقوانين نصف الزاوية (واللي إشارتها تعتمد على الربع)، وقوانين تخفيض القوى اللي تحوّل $\\sin^2$ و $\\cos^2$ لقوة أولى، ونستخدمها كلها في الحساب والتبسيط والإثبات.':

@@ -33,10 +33,10 @@ def plot(g):
     if len(ys)>10: ys=[y for y in ys if y[0]%2==0]
     for t,l in xs:
         o.append(f'<line x1="{X(t):.1f}" y1="{P}" x2="{X(t):.1f}" y2="{H-P}" class="gl"/>')
-        if t!=0: o.append(f'<text x="{X(t):.1f}" y="{min(max(Y(0)+16,P+12),H-P+16):.1f}" text-anchor="middle">{l}</text>')
+        if t!=0: o.append(f'<text class="tk" x="{X(t):.1f}" y="{min(max(Y(0)+16,P+12),H-P+16):.1f}" text-anchor="middle">{l}</text>')
     for t,l in ys:
         o.append(f'<line x1="{P}" y1="{Y(t):.1f}" x2="{W-P}" y2="{Y(t):.1f}" class="gl"/>')
-        if t!=0: o.append(f'<text x="{min(max(X(0)-6,P+10),W-P):.1f}" y="{Y(t)+4:.1f}" text-anchor="end">{l}</text>')
+        if t!=0: o.append(f'<text class="tk" x="{min(max(X(0)-6,P+10),W-P):.1f}" y="{Y(t)+4:.1f}" text-anchor="end">{l}</text>')
     if y0<=0<=y1: o.append(f'<line x1="{P}" y1="{Y(0):.1f}" x2="{W-P}" y2="{Y(0):.1f}" class="ax"/>')
     if x0<=0<=x1: o.append(f'<line x1="{X(0):.1f}" y1="{P}" x2="{X(0):.1f}" y2="{H-P}" class="ax"/>')
     for hy,hl in g.get('h',[]):
@@ -144,13 +144,16 @@ def _texts(o,key=''):
             if k not in ('gs','flow'): yield from _texts(v,k)
     elif isinstance(o,list):
         for v in o: yield from _texts(v,key)
+# Captions carry invisible direction marks (U+2066/U+2069); translations are looked up without them
+_NB=lambda x:x.replace('\u2066','').replace('\u2069','')
+ENGLISH={_NB(k):v for k,v in ENGLISH.items()}
 _missing=set()
 for l in ALL:
     for x in _texts(l): 
         if x not in ENGLISH: _missing.add((l['s'],x))
     for d in l.get('dg',[]):
         for x in re.findall(r'>([^<>]*[\u0600-\u06FF][^<>]*)<',d):
-            if x not in ENGLISH: _missing.add((l['s'],x))
+            if _NB(x) not in ENGLISH: _missing.add((l['s'],x))
 for s_,x in sorted(_missing): print('NO ENGLISH',s_,x[:80])
 data=json.dumps(ALL,ensure_ascii=False).replace('</','<\\/')
 en=json.dumps(ENGLISH,ensure_ascii=False).replace('</','<\\/')

@@ -24,7 +24,18 @@ def axes(cx,cy,w,h,c='#5b6068',lab=True):
     if lab: o+=tx(cx+w-4,cy+16,'x',MUT,it=True)+tx(cx+10,cy-h+6,'y',MUT,'start',it=True)
     return o
 def svg(w,h,body): return f'<svg viewBox="0 0 {w} {h}" class="dg" role="img">{body}</svg>'
-def fig(cap,s): return f'<figure class="pl"><figcaption>{html.escape(cap)}</figcaption>{s}</figure>'
+# Arabic captions: keep each run of math/English (like "(−3/5, −4/5)") in its own left-to-right island,
+# or the browser lays the numbers out right-to-left and the coordinates come out reversed
+import re as _re
+_RUN=_re.compile(r'[A-Za-z0-9\u0370-\u03FF\[|√−+(⟨][^\u0600-\u06FF،]*')
+def _iso1(m):
+    s=m.group(0);head='';tail=''
+    while s and (s[-1] in ' .,;:(،' or (s[-1]==')' and s.count(')')>s.count('('))): tail=s[-1]+tail;s=s[:-1]
+    while s and s[0]=='(' and s.count('(')>s.count(')'): head+=s[0];s=s[1:]
+    if not _re.search(r'[A-Za-z0-9\u0370-\u03FF]',s): return m.group(0)
+    return head+'\u2066'+s+'\u2069'+tail
+def iso(c): return _RUN.sub(_iso1,c)
+def fig(cap,s): return f'<figure class="pl"><figcaption>{html.escape(iso(cap))}</figcaption>{s}</figure>'
 
 D={}
 # ---------- 5.1
@@ -116,7 +127,7 @@ def f62():
         else:
             lx,ly=P(cx,cy,r+(14 if a in (90,270) else 10),a); o+=tx(lx+(2 if a==0 else -2 if a==180 else 6),ly+(18 if a in (0,180) else (-2 if a==90 else 14)),c,INK,'start' if a in (0,90,270) else 'end',11)
     x,y=cx-0.6*r,cy+0.8*r;o+=dot(x,y,BLU,4)+ln(cx,cy,x,y,BLU,1.4,True)+tx(x-8,y+14,'(−3/5, −4/5)',BLU,'end',11)
-    o+=tx(cx+14,cy+20,'1',MUT,'start',11)
+    o+=tx(*P(cx,cy,r*0.45,8),'1',MUT,'middle',11)
     return fig('دائرة الوحدة: النقطة على الدائرة هي (cos t, sin t). بالأزرق نقطة مثال الملف (−3/5, −4/5)',svg(470,340,o))
 D['6.2']=[f62()]
 # ---------- 7.1
@@ -140,8 +151,8 @@ def f72():
             pa=P(cx,cy,r,0);pb=P(cx,cy,r,75)
             o+=ln(cx,cy,*pa,BLU,1.8)+ln(cx,cy,*pb,GRN,1.8)+ln(*pa,*pb,ACC,2.2)+dot(*pa,BLU)+dot(*pb,GRN)
             o+=tx(pa[0]+4,pa[1]+18,'(1, 0)',BLU,'start',11)+tx(pb[0]-8,pb[1]-8,'(cos(B−A), sin(B−A))',GRN,'end',11)+arc(cx,cy,26,0,75,MUT,1.4)+tx(*P(cx,cy,42,37),'B−A',MUT,sz=11)
-    o+=tx(245,262,'نفس الزاوية ← نفس طول الوتر (البرتقالي) ← cos(B−A) = cos B cos A + sin B sin A',INK,sz=12)
-    return fig('إثبات قانون cos(B−A) من الملف: مثلثين متطابقين على دائرة الوحدة',svg(500,275,o))
+    o+=tx(250,258,'نفس الزاوية ← نفس طول الوتر (البرتقالي)',INK,sz=12)+tx(250,280,'cos(B−A) = cos B cos A + sin B sin A',INK,sz=12)
+    return fig('إثبات قانون cos(B−A) من الملف: مثلثين متطابقين على دائرة الوحدة',svg(500,292,o))
 D['7.2']=[f72()]
 # ---------- 9
 def f9a():

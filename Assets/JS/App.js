@@ -5,7 +5,8 @@ let LANG="ar";try{LANG=localStorage.getItem("math012lang")==="en"?"en":"ar"}catc
 const tr=s=>LANG==="en"&&EN[s]||s;
 const escT=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 // Translate the Arabic text inside a diagram: its text nodes and its aria-label
-const trFig=h=>LANG==="en"?h.replace(/>([^<>]*[؀-ۿ][^<>]*)</g,(a,x)=>">"+(EN[x]?escT(EN[x]):x)+"<").replace(/aria-label="([^"]*[؀-ۿ][^"]*)"/g,(a,x)=>`aria-label="${EN[x]?esc(EN[x]):x}"`):h;
+const NB=x=>x.replace(/[\u2066\u2069]/g,"");  // captions carry invisible direction marks; look translations up without them
+const trFig=h=>LANG==="en"?h.replace(/>([^<>]*[؀-ۿ][^<>]*)</g,(a,x)=>">"+(EN[NB(x)]?escT(EN[NB(x)]):x)+"<").replace(/aria-label="([^"]*[؀-ۿ][^"]*)"/g,(a,x)=>`aria-label="${EN[NB(x)]?esc(EN[NB(x)]):x}"`):h;
 const CHS=[5,6,7,9,10,11,12,13];
 let marks=new Set(),st={ch:"all",only:"all",q:""},expanded=false;
 try{const v=JSON.parse(localStorage.getItem("math012marks")||"[]");if(Array.isArray(v))marks=new Set(v.filter(x=>typeof x==="string"))}catch(e){}
@@ -15,7 +16,18 @@ const esc=s=>String(tr(s)).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>
 const m=s=>"\\("+esc(s)+"\\)";           // pure latex
 // A key formula made of several parts (separated by ",\ " or ",\quad" or ";\quad") shows one part per line, so it fits on a phone
 const D=s=>{const parts=s.split(/[,;]\\(?:quad|\s)\s*/);return "\\["+esc(parts.length>1?"\\begin{gathered}"+parts.join("\\\\")+"\\end{gathered}":s)+"\\]"};
-const t=s=>esc(s);                        // text with $..$
+// In Arabic text, keep each run of math/English (like "(−3/5, −4/5)" or "x = 2") in its own left-to-right island,
+// or the browser lays its numbers out right-to-left and they come out reversed. Math between $..$ is left alone.
+const RUN=/[A-Za-z0-9\u0370-\u03FF\[|√−+(⟨][^\u0600-\u06FF،$]*/g;
+function iso(s){
+  if(LANG!=="ar"||!/[\u0600-\u06FF]/.test(s))return s;
+  return s.split(/(\$[^$]*\$)/).map((p,i)=>i%2?p:p.replace(RUN,r=>{
+    let c=r,h="",tl="";const n=(x,ch)=>x.split(ch).length-1;
+    while(c&&(" .,;:(،".includes(c.slice(-1))||(c.slice(-1)===")"&&n(c,")")>n(c,"(")))){tl=c.slice(-1)+tl;c=c.slice(0,-1)}
+    while(c&&c[0]==="("&&n(c,"(")>n(c,")")){h+="(";c=c.slice(1)}
+    return /[A-Za-z0-9\u0370-\u03FF]/.test(c)?h+"\u2066"+c+"\u2069"+tl:r})).join("");
+}
+const t=s=>escT(iso(tr(s))).replace(/"/g,"&quot;").replace(/'/g,"&#39;"); // text with $..$
 const LA=()=>LANG==="ar"?' lang="ar"':""; // Arabic text is marked as Arabic for screen readers
 const BM='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
 
@@ -41,6 +53,14 @@ function fit(root){
       if(tx.style.fontSize){try{const b=tx.getBBox(),over=Math.max(vb.x-b.x,b.x+b.width-(vb.x+vb.width),0);
         if(over>0){const f=Math.max(base,need*(1-over/b.width));tx.style.fontSize=f>base+0.1?f+"px":""}}catch(e){}}
     });
+    // axis numbers that would run into each other on a narrow screen: show every other one
+    try{const tk=[...svg.querySelectorAll("text.tk")];tk.forEach(e=>e.style.visibility="");
+      const rows={};tk.forEach(e=>{const k=e.getAttribute("y");(rows[k]=rows[k]||[]).push(e)});
+      Object.values(rows).forEach(r=>{if(r.length<3)return;r.sort((a,b)=>a.getBBox().x-b.getBBox().x);let last=null;
+        r.forEach(e=>{const b=e.getBBox();if(last&&b.x<last.x+last.width+6)e.style.visibility="hidden";else last=b})});
+      const cols={};tk.forEach(e=>{const k=e.getAttribute("x");(cols[k]=cols[k]||[]).push(e)});
+      Object.values(cols).forEach(r=>{if(r.length<3)return;r.sort((a,b)=>a.getBBox().y-b.getBBox().y);let last=null;
+        r.forEach(e=>{const b=e.getBBox();if(last&&b.y<last.y+last.height-1)e.style.visibility="hidden";else last=b})})}catch(e){}
   });
 }
 // Anything that is wider than the screen (the values table, a long matrix) scrolls sideways: show that it does
