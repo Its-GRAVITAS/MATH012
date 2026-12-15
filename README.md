@@ -26,7 +26,7 @@ Every lesson includes an overview, the key formulas, diagrams where they help, f
 - **Diagrams and graphs:** visual explanations wherever they make the idea clearer.
 - **Worked examples:** four solved examples per lesson, with every step explained.
 - **Common mistakes:** what students usually get wrong and how to avoid it.
-- **Summary page:** the whole course on one page: for each lesson the formulas to know, what to understand, and the kinds of questions that come in the exam.
+- **Summary page:** the whole course on one page: each lesson is one short explanation that runs in lecture order, with the formulas to know and the exam notes placed where they come up.
 - **Arabic / English:** switch the language of the explanations with one tap.
 - **Filters:** choose a chapter to study exactly what you need.
 - **Search:** find any lesson or topic in seconds.
@@ -40,7 +40,7 @@ Assets/
   CSS/Main.css                   styles
   Images/Favicon.svg             site icon
   JS/LessonsData.js              lessons (explanations, formulas, examples, diagrams)
-  JS/SummaryData.js              the Summary page (formulas, key points, exam questions)
+  JS/SummaryData.js              the Summary page (one sequential explanation per lesson)
   JS/EnglishTranslations.js      English version of the explanations
   JS/App.js                      filters, search, lessons, summary, bookmarks, language switch
   JS/VisitorCounter.js           visitor counter (visits to this site only)

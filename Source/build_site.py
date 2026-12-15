@@ -155,11 +155,13 @@ for l in ALL:
         for x in re.findall(r'>([^<>]*[\u0600-\u06FF][^<>]*)<',d):
             if _NB(x) not in ENGLISH: _missing.add((l['s'],x))
 for s_,x in sorted(_missing): print('NO ENGLISH',s_,x[:80])
-# The Summary page: formulas, then Arabic sentences whose English goes into the translations
-S=[dict(ch=c['ch'],t=c['t'],parts=[dict(s=p['s'],t=p['t'],f=[list(x) for x in p['f']],k=[a for a,e in p['k']],x=[a for a,e in p['x']]) for p in c['parts']]) for c in SUMMARY]
+# The Summary page: one explanation per lesson in lecture order (paragraphs, formulas, exam notes);
+# the English of every Arabic sentence goes into the translations
+S=[dict(ch=c['ch'],t=c['t'],parts=[dict(s=p['s'],t=p['t'],flow=[[k,a,b] if k=='f' else [k,a] for k,a,b in p['flow']]) for p in c['parts']]) for c in SUMMARY]
 for c in SUMMARY:
     for p in c['parts']:
-        for a,e in p['k']+p['x']: ENGLISH[a]=e
+        for k,a,b in p['flow']:
+            if k!='f': ENGLISH[a]=b
 data=json.dumps(ALL,ensure_ascii=False).replace('</','<\\/')
 en=json.dumps(ENGLISH,ensure_ascii=False).replace('</','<\\/')
 # The page (index.html), styles (Assets/CSS/Main.css) and app code (Assets/JS/App.js) are edited directly.

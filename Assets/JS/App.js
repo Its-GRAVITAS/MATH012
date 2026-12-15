@@ -129,12 +129,13 @@ function stats(ls){
 // The Summary page: for each lesson the formulas to know, what to understand, and what comes in the exam
 let VIEW="lessons";try{VIEW=localStorage.getItem("math012view")==="summary"?"summary":"lessons"}catch(e){}
 function summary(){
-  const ar=LANG==="ar",K=ar?"لازم تعرف":"Must know",X=ar?"يجيك في الاختبار":"In the exam";
+  const X=LANG==="ar"?"في الاختبار":"In the exam";
+  const body=fl=>{let h="",fs=[];const out=()=>{if(fs.length)h+=`<div class="fsh">${fs.join("")}</div>`;fs=[];};
+    fl.forEach(([k,a,b])=>{if(k==="f"){fs.push(`<div class="fs"><b>${esc(a)}</b><div class="fm">${D(b)}</div></div>`);return;}
+      out();h+=k==="p"?`<p class="ov ar"${LA()}>${t(a)}</p>`:`<div class="tip ar"${LA()}><b>${X}</b>${t(a)}</div>`;});
+    out();return h;};
   return S.filter(c=>st.ch==="all"||c.ch==st.ch).map(c=>`<div class="grp"><h2>Chapter ${c.ch} · ${esc(c.t)}</h2><span>${c.parts.length} lesson${c.parts.length>1?"s":""}</span></div>`+
-    c.parts.map(p=>`<section class="sp"><h3><span>${esc(p.s)}</span>${esc(p.t)}</h3>
-      <div class="fsh">${p.f.map(([l,x])=>`<div class="fs"><b>${esc(l)}</b><div class="fm">${D(x)}</div></div>`).join("")}</div>
-      <h4${LA()}>${K}</h4><ol class="stp">${p.k.map(x=>`<li><span${LA()}>${t(x)}</span></li>`).join("")}</ol>
-      <h4 class="hx"${LA()}>${X}</h4><ol class="stp sx">${p.x.map(x=>`<li><span${LA()}>${t(x)}</span></li>`).join("")}</ol></section>`).join("")).join("");
+    c.parts.map(p=>`<section class="sp"><h3><span>${esc(p.s)}</span>${esc(p.t)}</h3>${body(p.flow)}</section>`).join("")).join("");
 }
 function draw(){
   const sm=VIEW==="summary";
