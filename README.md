@@ -26,7 +26,7 @@ Every lesson includes an overview, the key formulas, diagrams where they help, f
 - **Diagrams and graphs:** visual explanations wherever they make the idea clearer.
 - **Worked examples:** four solved examples per lesson, with every step explained.
 - **Common mistakes:** what students usually get wrong and how to avoid it.
-- **Summary page:** the whole course on one page: each lesson is one short explanation that runs in lecture order, with the formulas to know and the exam notes placed where they come up.
+- **Summary page:** the whole course on one page: each lesson is one short explanation that runs in lecture order, with the formulas to know, diagrams where they help, and the exam notes placed where they come up.
 - **Arabic / English:** switch the language of the explanations with one tap.
 - **Filters:** choose a chapter to study exactly what you need.
 - **Search:** find any lesson or topic in seconds.

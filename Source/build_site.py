@@ -157,11 +157,11 @@ for l in ALL:
 for s_,x in sorted(_missing): print('NO ENGLISH',s_,x[:80])
 # The Summary page: one explanation per lesson in lecture order (paragraphs, formulas, exam notes);
 # the English of every Arabic sentence goes into the translations
-S=[dict(ch=c['ch'],t=c['t'],parts=[dict(s=p['s'],t=p['t'],flow=[[k,a,b] if k=='f' else [k,a] for k,a,b in p['flow']]) for p in c['parts']]) for c in SUMMARY]
+S=[dict(ch=c['ch'],t=c['t'],parts=[dict(s=p['s'],t=p['t'],flow=[[k,a,b] if k in('f','d') else [k,a] for k,a,b in p['flow']]) for p in c['parts']]) for c in SUMMARY]
 for c in SUMMARY:
     for p in c['parts']:
         for k,a,b in p['flow']:
-            if k!='f': ENGLISH[a]=b
+            if k in('p','x'): ENGLISH[a]=b
 data=json.dumps(ALL,ensure_ascii=False).replace('</','<\\/')
 en=json.dumps(ENGLISH,ensure_ascii=False).replace('</','<\\/')
 # The page (index.html), styles (Assets/CSS/Main.css) and app code (Assets/JS/App.js) are edited directly.

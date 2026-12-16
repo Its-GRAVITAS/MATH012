@@ -130,12 +130,16 @@ function stats(ls){
 let VIEW="lessons";try{VIEW=localStorage.getItem("math012view")==="summary"?"summary":"lessons"}catch(e){}
 function summary(){
   const X=LANG==="ar"?"في الاختبار":"In the exam";
-  const body=fl=>{let h="",fs=[];const out=()=>{if(fs.length)h+=`<div class="fsh">${fs.join("")}</div>`;fs=[];};
-    fl.forEach(([k,a,b])=>{if(k==="f"){fs.push(`<div class="fs"><b>${esc(a)}</b><div class="fm">${D(b)}</div></div>`);return;}
+  // consecutive formulas share one grid, consecutive diagrams one row; diagrams come from the full lesson
+  const body=(s,fl)=>{const l=L.find(x=>x.s===s)||{};let h="",run=null,buf=[];
+    const out=()=>{if(buf.length)h+=run==="f"?`<div class="fsh">${buf.join("")}</div>`:`<div class="pls">${buf.join("")}</div>`;buf=[];run=null;};
+    fl.forEach(([k,a,b])=>{
+      if(k==="f"||k==="d"){if(run!==k)out();run=k;
+        buf.push(k==="f"?`<div class="fs"><b>${esc(a)}</b><div class="fm">${D(b)}</div></div>`:(a==="f"?trFig((l.dg||[])[b]):(l.gs||[])[b])||"");return;}
       out();h+=k==="p"?`<p class="ov ar"${LA()}>${t(a)}</p>`:`<div class="tip ar"${LA()}><b>${X}</b>${t(a)}</div>`;});
     out();return h;};
   return S.filter(c=>st.ch==="all"||c.ch==st.ch).map(c=>`<div class="grp"><h2>Chapter ${c.ch} · ${esc(c.t)}</h2><span>${c.parts.length} lesson${c.parts.length>1?"s":""}</span></div>`+
-    c.parts.map(p=>`<section class="sp"><h3><span>${esc(p.s)}</span>${esc(p.t)}</h3>${body(p.flow)}</section>`).join("")).join("");
+    c.parts.map(p=>`<section class="sp"><h3><span>${esc(p.s)}</span>${esc(p.t)}</h3>${body(p.s,p.flow)}</section>`).join("")).join("");
 }
 function draw(){
   const sm=VIEW==="summary";
